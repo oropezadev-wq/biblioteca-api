@@ -45,6 +45,13 @@ public class PrestamoController {
         return prestamoService.listarTodos(estado);
     }
 
+    @Operation(summary = "Préstamos activos con la fecha límite vencida (solo ADMIN)")
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/vencidos")
+    public List<PrestamoResponse> vencidos() {
+        return prestamoService.vencidos();
+    }
+
     @Operation(summary = "Historial de préstamos de un usuario (solo ADMIN)")
     @PreAuthorize("hasRole('ADMIN')")
     @GetMapping("/usuario/{usuarioId}")

@@ -1,6 +1,7 @@
 package com.universidad.biblioteca.exception;
 
 import jakarta.servlet.http.HttpServletRequest;
+import jakarta.validation.ConstraintViolationException;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.dao.DataIntegrityViolationException;
 import org.springframework.data.mapping.PropertyReferenceException;
@@ -67,6 +68,17 @@ public class GlobalExceptionHandler {
     public ResponseEntity<ErrorResponse> validation(MethodArgumentNotValidException ex, HttpServletRequest req) {
         Map<String, String> errores = new LinkedHashMap<>();
         ex.getBindingResult().getFieldErrors().forEach(e -> errores.put(e.getField(), e.getDefaultMessage()));
+        return build(HttpStatus.BAD_REQUEST, "Error de validación", req, errores);
+    }
+
+    /**
+     * Validaciones de las entidades (@NotBlank, @AssertTrue, etc.), que Hibernate revisa antes de guardar.
+     * Normalmente los DTO ya lo evitan: esto es una segunda red por si un dato inválido llega a la entidad.
+     */
+    @ExceptionHandler(ConstraintViolationException.class)
+    public ResponseEntity<ErrorResponse> entidadInvalida(ConstraintViolationException ex, HttpServletRequest req) {
+        Map<String, String> errores = new LinkedHashMap<>();
+        ex.getConstraintViolations().forEach(v -> errores.put(v.getPropertyPath().toString(), v.getMessage()));
         return build(HttpStatus.BAD_REQUEST, "Error de validación", req, errores);
     }
 

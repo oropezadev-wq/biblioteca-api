@@ -83,6 +83,12 @@ public class LibroService {
         libroRepository.flush();
     }
 
+    /** Igual que buscar, pero bloquea la fila del libro hasta que termine la transacción (ver LibroRepository). */
+    public Libro buscarParaActualizar(Long id) {
+        return libroRepository.buscarParaActualizar(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Libro no encontrado con id " + id));
+    }
+
     public Libro buscar(Long id) {
         return libroRepository.findById(id)
                 .orElseThrow(() -> new ResourceNotFoundException("Libro no encontrado con id " + id));
