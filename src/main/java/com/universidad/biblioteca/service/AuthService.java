@@ -28,8 +28,10 @@ public class AuthService {
     }
 
     public AuthResponse login(LoginRequest req) {
-        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(req.email(), req.password()));
-        Usuario u = usuarioRepository.findByEmail(req.email()).orElseThrow();
+        String correo = UsuarioService.normalizarEmail(req.email());
+        // Si la contraseña no coincide, authenticate lanza BadCredentialsException (401)
+        authenticationManager.authenticate(new UsernamePasswordAuthenticationToken(correo, req.password()));
+        Usuario u = usuarioRepository.findByEmail(correo).orElseThrow();
         return respuesta(u);
     }
 

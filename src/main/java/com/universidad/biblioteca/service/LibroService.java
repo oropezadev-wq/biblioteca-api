@@ -5,6 +5,7 @@ import com.universidad.biblioteca.entity.Libro;
 import com.universidad.biblioteca.exception.ConflictException;
 import com.universidad.biblioteca.exception.ResourceNotFoundException;
 import com.universidad.biblioteca.repository.LibroRepository;
+import com.universidad.biblioteca.repository.PrestamoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -16,6 +17,7 @@ import org.springframework.transaction.annotation.Transactional;
 public class LibroService {
 
     private final LibroRepository libroRepository;
+    private final PrestamoRepository prestamoRepository;
 
     static LibroResponse toResponse(Libro l) {
         return new LibroResponse(l.getId(), l.getTitulo(), l.getAutor(), l.getIsbn(), l.getCategoria(),
@@ -72,6 +74,10 @@ public class LibroService {
         Libro l = buscar(id);
         if (l.getEjemplaresDisponibles() < l.getEjemplaresTotales()) {
             throw new ConflictException("No se puede eliminar: hay ejemplares prestados");
+        }
+        if (prestamoRepository.existsByLibroId(id)) {
+            // Borrarlo dejaría préstamos sin libro: se conserva para no perder el historial
+            throw new ConflictException("No se puede eliminar: el libro tiene préstamos en el historial");
         }
         libroRepository.delete(l);
         libroRepository.flush();

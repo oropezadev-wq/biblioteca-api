@@ -10,4 +10,5 @@ public interface PrestamoRepository extends JpaRepository<Prestamo, Long> {
     List<Prestamo> findByUsuarioIdOrderByFechaPrestamoDesc(Long usuarioId);
     List<Prestamo> findByEstado(EstadoPrestamo estado);
     boolean existsByLibroIdAndUsuarioIdAndEstado(Long libroId, Long usuarioId, EstadoPrestamo estado);
+    boolean existsByLibroId(Long libroId);
 }
