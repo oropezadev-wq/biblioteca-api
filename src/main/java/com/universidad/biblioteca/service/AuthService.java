@@ -3,8 +3,11 @@ package com.universidad.biblioteca.service;
 import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.RolNombre;
 import com.universidad.biblioteca.entity.Usuario;
+import com.universidad.biblioteca.exception.TokenInvalidoException;
 import com.universidad.biblioteca.repository.UsuarioRepository;
 import com.universidad.biblioteca.security.JwtService;
+import io.jsonwebtoken.Claims;
+import io.jsonwebtoken.JwtException;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -35,7 +38,30 @@ public class AuthService {
         return respuesta(u);
     }
 
+    /**
+     * Canjea un refreshToken válido por un accessToken y un refreshToken nuevos.
+     * Se rechaza si está vencido o alterado, si es un accessToken o si el usuario fue desactivado.
+     */
+    public AuthResponse refresh(RefreshRequest req) {
+        Claims claims;
+        try {
+            claims = jwtService.leer(req.refreshToken());
+        } catch (JwtException | IllegalArgumentException e) {
+            throw new TokenInvalidoException("Refresh token inválido o expirado");
+        }
+        if (!jwtService.esDelTipo(claims, JwtService.TIPO_REFRESH)) {
+            throw new TokenInvalidoException("El token enviado no es un refresh token");
+        }
+        Usuario u = usuarioRepository.findByEmail(claims.getSubject())
+                .orElseThrow(() -> new TokenInvalidoException("Refresh token inválido o expirado"));
+        if (!u.isActivo()) {
+            throw new TokenInvalidoException("El usuario está inactivo");
+        }
+        return respuesta(u);
+    }
+
     private AuthResponse respuesta(Usuario u) {
-        return new AuthResponse(jwtService.generarToken(u), "Bearer", jwtService.getExpirationMinutes(), UsuarioService.toResponse(u));
+        return new AuthResponse(jwtService.generarAccessToken(u), jwtService.generarRefreshToken(u), "Bearer",
+                jwtService.getExpirationMinutes(), UsuarioService.toResponse(u));
     }
 }

@@ -13,7 +13,7 @@ import org.springframework.web.bind.annotation.*;
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor
-@Tag(name = "Autenticación", description = "Registro y login (públicos)")
+@Tag(name = "Autenticación", description = "Registro, login y refresco de tokens (públicos)")
 public class AuthController {
 
     private final AuthService authService;
@@ -24,9 +24,15 @@ public class AuthController {
         return ResponseEntity.status(HttpStatus.CREATED).body(authService.register(req));
     }
 
-    @Operation(summary = "Iniciar sesión y obtener el token JWT")
+    @Operation(summary = "Iniciar sesión y obtener el accessToken y el refreshToken")
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody LoginRequest req) {
         return authService.login(req);
+    }
+
+    @Operation(summary = "Renovar los tokens con el refreshToken, sin volver a iniciar sesión")
+    @PostMapping("/refresh")
+    public AuthResponse refresh(@Valid @RequestBody RefreshRequest req) {
+        return authService.refresh(req);
     }
 }

@@ -1,5 +1,6 @@
 package com.universidad.biblioteca.security;
 
+import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
@@ -16,6 +17,11 @@ import org.springframework.web.filter.OncePerRequestFilter;
 
 import java.io.IOException;
 
+/**
+ * Filtro propio que corre una vez por petición: si llega "Authorization: Bearer <token>" y el token es
+ * un accessToken válido, deja al usuario autenticado con sus roles. Si no, la petición sigue sin usuario
+ * y Spring Security responde 401 en las rutas protegidas.
+ */
 @Component
 @RequiredArgsConstructor
 public class JwtAuthenticationFilter extends OncePerRequestFilter {
@@ -33,10 +39,14 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
         }
         try {
             String token = header.substring(7);
-            String email = jwtService.extraerUsername(token);
-            if (email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
+            Claims claims = jwtService.leer(token);
+            String email = claims.getSubject();
+            // Un refreshToken no sirve para usar la API: solo se aceptan accessToken
+            boolean esAccess = jwtService.esDelTipo(claims, JwtService.TIPO_ACCESS);
+            if (esAccess && email != null && SecurityContextHolder.getContext().getAuthentication() == null) {
                 UserDetails user = userDetailsService.loadUserByUsername(email);
-                if (user.isEnabled() && jwtService.esValido(token, user)) {
+                // Un usuario desactivado pierde el acceso aunque su token no haya vencido
+                if (user.isEnabled()) {
                     var auth = new UsernamePasswordAuthenticationToken(user, null, user.getAuthorities());
                     auth.setDetails(new WebAuthenticationDetailsSource().buildDetails(request));
                     SecurityContextHolder.getContext().setAuthentication(auth);

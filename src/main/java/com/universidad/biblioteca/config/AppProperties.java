@@ -24,10 +24,11 @@ public record AppProperties(
         @Valid @NotNull Admin admin
 ) {
 
-    /** Clave en Base64 para firmar los tokens y cuántos minutos dura cada token. */
+    /** Clave en Base64 para firmar los tokens y cuántos minutos dura cada tipo de token. */
     public record Jwt(
             @NotBlank String secret,
-            @Positive long expirationMinutes
+            @Positive long expirationMinutes,
+            @Positive long refreshExpirationMinutes
     ) {
     }
 
