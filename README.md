@@ -64,6 +64,8 @@ Los valores están en `src/main/resources/application.properties`; la clase `App
 
 CORS: `app.cors.allowed-origins=http://localhost:4200,http://localhost:3000` (Angular y React).
 
+Tipo de cambio: `app.tipo-cambio.url=https://open.er-api.com/v6/latest/USD`, `app.tipo-cambio.moneda=PEN` y `app.tipo-cambio.timeout-segundos=3`.
+
 ### 4. Ejecutar
 
 ```bash
@@ -81,7 +83,7 @@ Pulsar **Authorize** y pegar el `accessToken` que devuelve `/api/auth/login`.
 
 ## Pruebas con Postman
 
-Importar `postman/Biblioteca-API.postman_collection.json` y ejecutarla con **Collection Runner** en orden (carpetas 1 a 5, 39 peticiones). Cada corrida crea su propio usuario y su propio libro, así que se puede repetir sobre la misma base. Los tokens y los ids se guardan solos en variables de la colección, y cada petición trae una respuesta de ejemplo.
+Importar `postman/Biblioteca-API.postman_collection.json` y ejecutarla con **Collection Runner** en orden (carpetas 1 a 6, 40 peticiones). Cada corrida crea su propio usuario y su propio libro, así que se puede repetir sobre la misma base. Los tokens y los ids se guardan solos en variables de la colección, y cada petición trae una respuesta de ejemplo.
 
 ## Autenticación
 
@@ -133,6 +135,7 @@ El filtro `JwtAuthenticationFilter` solo acepta accessToken: un refreshToken usa
 | GET | `/api/usuarios`, `/api/usuarios/{id}` | | | ✔ |
 | POST | `/api/usuarios` (con roles) | | | ✔ |
 | PATCH | `/api/usuarios/{id}/estado?activo=` | | | ✔ |
+| GET | `/api/tipo-cambio` | | ✔ | ✔ |
 
 Sin token, toda ruta protegida responde **401**; con un rol que no alcanza, **403**. Las reglas están en `SecurityConfig` (por URL) y se repiten con `@PreAuthorize` en cada controlador.
 
@@ -166,6 +169,14 @@ Salida (201):
 ```
 
 **Devolución** – `PUT /api/prestamos/7/devolucion` (ADMIN): responde el mismo préstamo con `"estado": "DEVUELTO"` y la fecha de devolución.
+
+## Consumo de una API externa: tipo de cambio
+
+`GET /api/tipo-cambio` consulta el dólar en https://open.er-api.com (gratuita, sin clave) con **RestTemplate** (`client/TipoCambioCliente`). Corta a los 3 segundos si la API no conecta o no responde; en ese caso, o si la respuesta no trae el valor, responde **503**.
+
+```json
+{ "monedaOrigen": "USD", "monedaDestino": "PEN", "valor": 3.478524, "consultadoEn": "2026-12-05T05:07:05.9915665" }
+```
 
 ## Modelo de datos
 
@@ -252,12 +263,14 @@ erDiagram
 | 405 | Método HTTP no permitido en la ruta |
 | 409 | ISBN o correo repetido, sin ejemplares, préstamo o devolución repetidos, libro con historial |
 | 415 | El cuerpo no se envió como JSON |
+| 503 | La API de tipo de cambio no respondió |
 | 500 | Error inesperado (queda registrado en el log) |
 
 ## Estructura
 
 ```
 src/main/java/com/universidad/biblioteca/
+├── client/       Cliente HTTP de la API de tipo de cambio (RestTemplate)
 ├── config/       AppProperties, CORS, seguridad, Swagger y datos iniciales
 ├── controller/   Endpoints REST
 ├── dto/          Datos de entrada y salida, con validaciones

@@ -1,7 +1,7 @@
 {
   "info": {
     "name": "Biblioteca API",
-    "description": "Ejecutar con Collection Runner en orden (carpetas 1 a 5). Cada corrida crea su propio usuario y libro, así que se puede repetir sobre la misma base. Requiere la API en {{baseUrl}} y el ADMIN inicial (admin@biblioteca.edu / Admin123*).",
+    "description": "Ejecutar con Collection Runner en orden (carpetas 1 a 6). Cada corrida crea su propio usuario y libro, así que se puede repetir sobre la misma base. Requiere la API en {{baseUrl}} y el ADMIN inicial (admin@biblioteca.edu / Admin123*).",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
   },
   "item": [
@@ -172,7 +172,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"accessToken\": \"eyJhbGciOiJIUzM4NCJ9...(recortado)\",\n  \"refreshToken\": \"eyJhbGciOiJIUzM4NCJ9...(recortado)\",\n  \"tipo\": \"Bearer\",\n  \"expiraEnMinutos\": 30,\n  \"usuario\": {\n    \"id\": 65,\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"ana448051920@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  }\n}"
+              "body": "{\n  \"accessToken\": \"eyJhbGciOiJIUzM4NCJ9...(recortado)\",\n  \"refreshToken\": \"eyJhbGciOiJIUzM4NCJ9...(recortado)\",\n  \"tipo\": \"Bearer\",\n  \"expiraEnMinutos\": 30,\n  \"usuario\": {\n    \"id\": 133,\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"ana465264980@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  }\n}"
             }
           ]
         },
@@ -248,7 +248,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"accessToken\": \"eyJhbGciOiJIUzM4NCJ9...(recortado)\",\n  \"refreshToken\": \"eyJhbGciOiJIUzM4NCJ9...(recortado)\",\n  \"tipo\": \"Bearer\",\n  \"expiraEnMinutos\": 30,\n  \"usuario\": {\n    \"id\": 65,\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"ana448051920@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  }\n}"
+              "body": "{\n  \"accessToken\": \"eyJhbGciOiJIUzM4NCJ9...(recortado)\",\n  \"refreshToken\": \"eyJhbGciOiJIUzM4NCJ9...(recortado)\",\n  \"tipo\": \"Bearer\",\n  \"expiraEnMinutos\": 30,\n  \"usuario\": {\n    \"id\": 133,\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"ana465264980@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  }\n}"
             }
           ]
         },
@@ -400,7 +400,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.4777326\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"mensaje\": \"El token enviado no es un refresh token\",\n  \"ruta\": \"/api/auth/refresh\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.5823991\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"mensaje\": \"El token enviado no es un refresh token\",\n  \"ruta\": \"/api/auth/refresh\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -473,7 +473,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.54838\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"mensaje\": \"Credenciales inválidas o usuario inactivo\",\n  \"ruta\": \"/api/auth/login\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.6563917\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"mensaje\": \"Credenciales inválidas o usuario inactivo\",\n  \"ruta\": \"/api/auth/login\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -547,7 +547,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.5594106\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"mensaje\": \"Error de validación\",\n  \"ruta\": \"/api/auth/register\",\n  \"detalles\": {\n    \"email\": \"Email inválido\",\n    \"nombre\": \"El nombre es obligatorio\",\n    \"password\": \"La contraseña debe tener al menos 8 caracteres\"\n  }\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.6664335\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"mensaje\": \"Error de validación\",\n  \"ruta\": \"/api/auth/register\",\n  \"detalles\": {\n    \"nombre\": \"El nombre es obligatorio\",\n    \"email\": \"Email inválido\",\n    \"password\": \"La contraseña debe tener al menos 8 caracteres\"\n  }\n}"
             }
           ]
         },
@@ -620,7 +620,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.5695036\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"mensaje\": \"Ya existe un usuario con el email ana448051920@uni.edu\",\n  \"ruta\": \"/api/auth/register\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.6791819\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"mensaje\": \"Ya existe un usuario con el email ana465264980@uni.edu\",\n  \"ruta\": \"/api/auth/register\",\n  \"detalles\": null\n}"
             }
           ]
         }
@@ -715,7 +715,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 13,\n  \"titulo\": \"Clean Code\",\n  \"autor\": \"Robert C. Martin\",\n  \"isbn\": \"9784480519200\",\n  \"categoria\": \"Programación\",\n  \"anioPublicacion\": 2008,\n  \"ejemplaresTotales\": 3,\n  \"ejemplaresDisponibles\": 3\n}"
+              "body": "{\n  \"id\": 24,\n  \"titulo\": \"Clean Code\",\n  \"autor\": \"Robert C. Martin\",\n  \"isbn\": \"9784652649800\",\n  \"categoria\": \"Programación\",\n  \"anioPublicacion\": 2008,\n  \"ejemplaresTotales\": 3,\n  \"ejemplaresDisponibles\": 3\n}"
             }
           ]
         },
@@ -802,7 +802,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.6241171\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"mensaje\": \"Ya existe un libro con el ISBN 9784480519200\",\n  \"ruta\": \"/api/libros\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.7457013\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"mensaje\": \"Ya existe un libro con el ISBN 9784652649800\",\n  \"ruta\": \"/api/libros\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -889,7 +889,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.6359232\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"mensaje\": \"Error de validación\",\n  \"ruta\": \"/api/libros\",\n  \"detalles\": {\n    \"isbn\": \"ISBN inválido: 10 o 13 dígitos, con guiones opcionales (ej. 978-0132350884)\"\n  }\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.7582946\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"mensaje\": \"Error de validación\",\n  \"ruta\": \"/api/libros\",\n  \"detalles\": {\n    \"isbn\": \"ISBN inválido: 10 o 13 dígitos, con guiones opcionales (ej. 978-0132350884)\"\n  }\n}"
             }
           ]
         },
@@ -976,7 +976,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.6457454\",\n  \"status\": 403,\n  \"error\": \"Forbidden\",\n  \"mensaje\": \"No tienes permisos para acceder a este recurso\",\n  \"ruta\": \"/api/libros\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.7700098\",\n  \"status\": 403,\n  \"error\": \"Forbidden\",\n  \"mensaje\": \"No tienes permisos para acceder a este recurso\",\n  \"ruta\": \"/api/libros\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -1036,7 +1036,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"content\": [\n    {\n      \"id\": 13,\n      \"titulo\": \"Clean Code\",\n      \"autor\": \"Robert C. Martin\",\n      \"isbn\": \"9784480519200\",\n      \"categoria\": \"Programación\",\n      \"anioPublicacion\": 2008,\n      \"ejemplaresTotales\": 3,\n      \"ejemplaresDisponibles\": 3\n    }\n  ],\n  \"pageable\": {\n    \"pageNumber\": 0,\n    \"pageSize\": 5,\n    \"sort\": {\n      \"empty\": false,\n      \"sorted\": true,\n      \"unsorted\": false\n    },\n    \"offset\": 0,\n    \"unpaged\": false,\n    \"paged\": true\n  },\n  \"last\": true,\n  \"totalElements\": 1,\n  \"totalPages\": 1,\n  \"size\": 5,\n  \"number\": 0,\n  \"sort\": {\n    \"empty\": false,\n    \"sorted\": true,\n    \"unsorted\": false\n  },\n  \"first\": true,\n  \"numberOfElements\": 1,\n  \"empty\": false\n}"
+              "body": "{\n  \"content\": [\n    {\n      \"id\": 13,\n      \"titulo\": \"Clean Code\",\n      \"autor\": \"Robert C. Martin\",\n      \"isbn\": \"9784480519200\",\n      \"categoria\": \"Programación\",\n      \"anioPublicacion\": 2008,\n      \"ejemplaresTotales\": 5,\n      \"ejemplaresDisponibles\": 5\n    },\n    {\n      \"id\": 14,\n      \"titulo\": \"Clean Code\",\n      \"autor\": \"Robert C. Martin\",\n      \"isbn\": \"9784480533030\",\n      \"categoria\": \"Programación\",\n      \"anioPublicacion\": 2008,\n      \"ejemplaresTotales\": 5,\n      \"ejemplaresDisponibles\": 5\n    },\n    {\n      \"id\": 19,\n      \"titulo\": \"Clean Code\",\n      \"autor\": \"Robert C. Martin\",\n      \"isbn\": \"9784482131940\",\n      \"categoria\": \"Programación\",\n      \"anioPublicacion\": 2008,\n      \"ejemplaresTotales\": 5,\n      \"ejemplaresDisponibles\": 5\n    },\n    {\n      \"id\": 24,\n      \"titulo\": \"Clean Code\",\n      \"autor\": \"Robert C. Martin\",\n      \"isbn\": \"9784652649800\",\n      \"categoria\": \"Programación\",\n      \"anioPublicacion\": 2008,\n      \"ejemplaresTotales\": 3,\n      \"ejemplaresDisponibles\": 3\n    }\n  ],\n  \"pageable\": {\n    \"pageNumber\": 0,\n    \"pageSize\": 5,\n    \"sort\": {\n      \"empty\": false,\n      \"sorted\": true,\n      \"unsorted\": false\n    },\n    \"offset\": 0,\n    \"paged\": true,\n    \"unpaged\": false\n  },\n  \"totalPages\": 1,\n  \"totalElements\": 4,\n  \"last\": true,\n  \"size\": 5,\n  \"number\": 0,\n  \"sort\": {\n    \"empty\": false,\n    \"sorted\": true,\n    \"unsorted\": false\n  },\n  \"numberOfElements\": 4,\n  \"first\": true,\n  \"empty\": false\n}"
             }
           ]
         },
@@ -1095,7 +1095,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 13,\n  \"titulo\": \"Clean Code\",\n  \"autor\": \"Robert C. Martin\",\n  \"isbn\": \"9784480519200\",\n  \"categoria\": \"Programación\",\n  \"anioPublicacion\": 2008,\n  \"ejemplaresTotales\": 3,\n  \"ejemplaresDisponibles\": 3\n}"
+              "body": "{\n  \"id\": 24,\n  \"titulo\": \"Clean Code\",\n  \"autor\": \"Robert C. Martin\",\n  \"isbn\": \"9784652649800\",\n  \"categoria\": \"Programación\",\n  \"anioPublicacion\": 2008,\n  \"ejemplaresTotales\": 3,\n  \"ejemplaresDisponibles\": 3\n}"
             }
           ]
         },
@@ -1154,7 +1154,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.715589\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"mensaje\": \"Libro no encontrado con id 999999\",\n  \"ruta\": \"/api/libros/999999\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.8485748\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"mensaje\": \"Libro no encontrado con id 999999\",\n  \"ruta\": \"/api/libros/999999\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -1213,7 +1213,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.7314158\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"mensaje\": \"No se puede ordenar por 'noexiste'\",\n  \"ruta\": \"/api/libros\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.865046\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"mensaje\": \"No se puede ordenar por 'noexiste'\",\n  \"ruta\": \"/api/libros\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -1258,7 +1258,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.7351086\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"mensaje\": \"Token ausente, inválido o expirado\",\n  \"ruta\": \"/api/libros\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.8691545\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"mensaje\": \"Token ausente, inválido o expirado\",\n  \"ruta\": \"/api/libros\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -1346,7 +1346,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 13,\n  \"titulo\": \"Clean Code\",\n  \"autor\": \"Robert C. Martin\",\n  \"isbn\": \"9784480519200\",\n  \"categoria\": \"Programación\",\n  \"anioPublicacion\": 2008,\n  \"ejemplaresTotales\": 5,\n  \"ejemplaresDisponibles\": 5\n}"
+              "body": "{\n  \"id\": 24,\n  \"titulo\": \"Clean Code\",\n  \"autor\": \"Robert C. Martin\",\n  \"isbn\": \"9784652649800\",\n  \"categoria\": \"Programación\",\n  \"anioPublicacion\": 2008,\n  \"ejemplaresTotales\": 5,\n  \"ejemplaresDisponibles\": 5\n}"
             }
           ]
         }
@@ -1441,7 +1441,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 7,\n  \"libroId\": 13,\n  \"libroTitulo\": \"Clean Code\",\n  \"usuarioId\": 65,\n  \"usuarioNombre\": \"Ana Pérez\",\n  \"fechaPrestamo\": \"2026-12-05\",\n  \"fechaLimite\": \"2026-12-12\",\n  \"fechaDevolucion\": null,\n  \"estado\": \"ACTIVO\"\n}"
+              "body": "{\n  \"id\": 16,\n  \"libroId\": 24,\n  \"libroTitulo\": \"Clean Code\",\n  \"usuarioId\": 133,\n  \"usuarioNombre\": \"Ana Pérez\",\n  \"fechaPrestamo\": \"2026-12-05\",\n  \"fechaLimite\": \"2026-12-12\",\n  \"fechaDevolucion\": null,\n  \"estado\": \"ACTIVO\"\n}"
             }
           ]
         },
@@ -1528,7 +1528,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.8244446\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"mensaje\": \"El usuario ya tiene un préstamo activo de este libro\",\n  \"ruta\": \"/api/prestamos\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.9653515\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"mensaje\": \"El usuario ya tiene un préstamo activo de este libro\",\n  \"ruta\": \"/api/prestamos\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -1615,7 +1615,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.8335608\",\n  \"status\": 403,\n  \"error\": \"Forbidden\",\n  \"mensaje\": \"No tienes permisos para acceder a este recurso\",\n  \"ruta\": \"/api/prestamos\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:45.9741812\",\n  \"status\": 403,\n  \"error\": \"Forbidden\",\n  \"mensaje\": \"No tienes permisos para acceder a este recurso\",\n  \"ruta\": \"/api/prestamos\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -1675,7 +1675,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 7,\n    \"libroId\": 13,\n    \"libroTitulo\": \"Clean Code\",\n    \"usuarioId\": 65,\n    \"usuarioNombre\": \"Ana Pérez\",\n    \"fechaPrestamo\": \"2026-12-05\",\n    \"fechaLimite\": \"2026-12-12\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  }\n]"
+              "body": "[\n  {\n    \"id\": 16,\n    \"libroId\": 24,\n    \"libroTitulo\": \"Clean Code\",\n    \"usuarioId\": 133,\n    \"usuarioNombre\": \"Ana Pérez\",\n    \"fechaPrestamo\": \"2026-12-05\",\n    \"fechaLimite\": \"2026-12-12\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  }\n]"
             }
           ]
         },
@@ -1734,7 +1734,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.8666035\",\n  \"status\": 403,\n  \"error\": \"Forbidden\",\n  \"mensaje\": \"No tienes permisos para acceder a este recurso\",\n  \"ruta\": \"/api/prestamos\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:46.0100424\",\n  \"status\": 403,\n  \"error\": \"Forbidden\",\n  \"mensaje\": \"No tienes permisos para acceder a este recurso\",\n  \"ruta\": \"/api/prestamos\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -1793,7 +1793,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 7,\n    \"libroId\": 13,\n    \"libroTitulo\": \"Clean Code\",\n    \"usuarioId\": 65,\n    \"usuarioNombre\": \"Ana Pérez\",\n    \"fechaPrestamo\": \"2026-12-05\",\n    \"fechaLimite\": \"2026-12-12\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  },\n  {\n    \"id\": 5,\n    \"libroId\": 11,\n    \"libroTitulo\": \"Vencido 1796447949\",\n    \"usuarioId\": 34,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  },\n  {\n    \"id\": 2,\n    \"libroId\": 7,\n    \"libroTitulo\": \"Vencido 1796447879\",\n    \"usuarioId\": 3,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  }\n]"
+              "body": "[\n  {\n    \"id\": 16,\n    \"libroId\": 24,\n    \"libroTitulo\": \"Clean Code\",\n    \"usuarioId\": 133,\n    \"usuarioNombre\": \"Ana Pérez\",\n    \"fechaPrestamo\": \"2026-12-05\",\n    \"fechaLimite\": \"2026-12-12\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  },\n  {\n    \"id\": 14,\n    \"libroId\": 22,\n    \"libroTitulo\": \"Vencido 1796465220\",\n    \"usuarioId\": 102,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  },\n  {\n    \"id\": 10,\n    \"libroId\": 17,\n    \"libroTitulo\": \"Vencido 1796448208\",\n    \"usuarioId\": 69,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  },\n  {\n    \"id\": 5,\n    \"libroId\": 11,\n    \"libroTitulo\": \"Vencido 1796447949\",\n    \"usuarioId\": 34,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  },\n  {\n    \"id\": 2,\n    \"libroId\": 7,\n    \"libroTitulo\": \"Vencido 1796447879\",\n    \"usuarioId\": 3,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  }\n]"
             }
           ]
         },
@@ -1852,7 +1852,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 2,\n    \"libroId\": 7,\n    \"libroTitulo\": \"Vencido 1796447879\",\n    \"usuarioId\": 3,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  },\n  {\n    \"id\": 5,\n    \"libroId\": 11,\n    \"libroTitulo\": \"Vencido 1796447949\",\n    \"usuarioId\": 34,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  }\n]"
+              "body": "[\n  {\n    \"id\": 2,\n    \"libroId\": 7,\n    \"libroTitulo\": \"Vencido 1796447879\",\n    \"usuarioId\": 3,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  },\n  {\n    \"id\": 5,\n    \"libroId\": 11,\n    \"libroTitulo\": \"Vencido 1796447949\",\n    \"usuarioId\": 34,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  },\n  {\n    \"id\": 10,\n    \"libroId\": 17,\n    \"libroTitulo\": \"Vencido 1796448208\",\n    \"usuarioId\": 69,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  },\n  {\n    \"id\": 14,\n    \"libroId\": 22,\n    \"libroTitulo\": \"Vencido 1796465220\",\n    \"usuarioId\": 102,\n    \"usuarioNombre\": \"Luis\",\n    \"fechaPrestamo\": \"2026-11-25\",\n    \"fechaLimite\": \"2026-12-02\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  }\n]"
             }
           ]
         },
@@ -1911,7 +1911,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 7,\n    \"libroId\": 13,\n    \"libroTitulo\": \"Clean Code\",\n    \"usuarioId\": 65,\n    \"usuarioNombre\": \"Ana Pérez\",\n    \"fechaPrestamo\": \"2026-12-05\",\n    \"fechaLimite\": \"2026-12-12\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  }\n]"
+              "body": "[\n  {\n    \"id\": 16,\n    \"libroId\": 24,\n    \"libroTitulo\": \"Clean Code\",\n    \"usuarioId\": 133,\n    \"usuarioNombre\": \"Ana Pérez\",\n    \"fechaPrestamo\": \"2026-12-05\",\n    \"fechaLimite\": \"2026-12-12\",\n    \"fechaDevolucion\": null,\n    \"estado\": \"ACTIVO\"\n  }\n]"
             }
           ]
         },
@@ -1971,7 +1971,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 7,\n  \"libroId\": 13,\n  \"libroTitulo\": \"Clean Code\",\n  \"usuarioId\": 65,\n  \"usuarioNombre\": \"Ana Pérez\",\n  \"fechaPrestamo\": \"2026-12-05\",\n  \"fechaLimite\": \"2026-12-12\",\n  \"fechaDevolucion\": \"2026-12-05\",\n  \"estado\": \"DEVUELTO\"\n}"
+              "body": "{\n  \"id\": 16,\n  \"libroId\": 24,\n  \"libroTitulo\": \"Clean Code\",\n  \"usuarioId\": 133,\n  \"usuarioNombre\": \"Ana Pérez\",\n  \"fechaPrestamo\": \"2026-12-05\",\n  \"fechaLimite\": \"2026-12-12\",\n  \"fechaDevolucion\": \"2026-12-05\",\n  \"estado\": \"DEVUELTO\"\n}"
             }
           ]
         },
@@ -2030,7 +2030,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.9687691\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"mensaje\": \"El préstamo ya fue devuelto el 2026-12-05\",\n  \"ruta\": \"/api/prestamos/7/devolucion\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:46.1234308\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"mensaje\": \"El préstamo ya fue devuelto el 2026-12-05\",\n  \"ruta\": \"/api/prestamos/16/devolucion\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -2089,7 +2089,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:52.9836802\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"mensaje\": \"No se puede eliminar: el libro tiene préstamos en el historial\",\n  \"ruta\": \"/api/libros/13\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:46.1399949\",\n  \"status\": 409,\n  \"error\": \"Conflict\",\n  \"mensaje\": \"No se puede eliminar: el libro tiene préstamos en el historial\",\n  \"ruta\": \"/api/libros/24\",\n  \"detalles\": null\n}"
             }
           ]
         }
@@ -2153,7 +2153,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 65,\n  \"nombre\": \"Ana Pérez\",\n  \"email\": \"ana448051920@uni.edu\",\n  \"activo\": true,\n  \"roles\": [\n    \"ROLE_USUARIO\"\n  ]\n}"
+              "body": "{\n  \"id\": 133,\n  \"nombre\": \"Ana Pérez\",\n  \"email\": \"ana465264980@uni.edu\",\n  \"activo\": true,\n  \"roles\": [\n    \"ROLE_USUARIO\"\n  ]\n}"
             }
           ]
         },
@@ -2212,7 +2212,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "[\n  {\n    \"id\": 1,\n    \"nombre\": \"Administrador\",\n    \"email\": \"admin@biblioteca.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_ADMIN\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"nombre\": \"Lector de Prueba\",\n    \"email\": \"lector@biblioteca.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 54,\n    \"nombre\": \"C19\",\n    \"email\": \"c19_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"nombre\": \"Luis\",\n    \"email\": \"luis1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"nombre\": \"C0\",\n    \"email\": \"c0_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 5,\n    \"nombre\": \"C1\",\n    \"email\": \"c1_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 6,\n    \"nombre\": \"C2\",\n    \"email\": \"c2_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 7,\n    \"nombre\": \"C3\",\n    \"email\": \"c3_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 8,\n    \"nombre\": \"C4\",\n    \"email\": \"c4_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 9,\n    \"nombre\": \"C5\",\n    \"email\": \"c5_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 10,\n    \"nombre\": \"C6\",\n    \"email\": \"c6_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 11,\n    \"nombre\": \"C7\",\n    \"email\": \"c7_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 12,\n    \"nombre\": \"C8\",\n    \"email\": \"c8_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 13,\n    \"nombre\": \"C9\",\n    \"email\": \"c9_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 14,\n    \"nombre\": \"C10\",\n    \"email\": \"c10_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 15,\n    \"nombre\": \"C11\",\n    \"email\": \"c11_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 16,\n    \"nombre\": \"C12\",\n    \"email\": \"c12_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 17,\n    \"nombre\": \"C13\",\n    \"email\": \"c13_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 18,\n    \"nombre\": \"C14\",\n    \"email\": \"c14_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 19,\n    \"nombre\": \"C15\",\n    \"email\": \"c15_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 20,\n    \"nombre\": \"C16\",\n    \"email\": \"c16_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 21,\n    \"nombre\": \"C17\",\n    \"email\": \"c17_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 22,\n    \"nombre\": \"C18\",\n    \"email\": \"c18_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 23,\n    \"nombre\": \"C19\",\n    \"email\": \"c19_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 24,\n    \"nombre\": \"C20\",\n    \"email\": \"c20_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 25,\n    \"nombre\": \"C21\",\n    \"email\": \"c21_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 26,\n    \"nombre\": \"C22\",\n    \"email\": \"c22_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 27,\n    \"nombre\": \"C23\",\n    \"email\": \"c23_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 28,\n    \"nombre\": \"C24\",\n    \"email\": \"c24_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 29,\n    \"nombre\": \"C25\",\n    \"email\": \"c25_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 30,\n    \"nombre\": \"C26\",\n    \"email\": \"c26_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 31,\n    \"nombre\": \"C27\",\n    \"email\": \"c27_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 32,\n    \"nombre\": \"C28\",\n    \"email\": \"c28_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 33,\n    \"nombre\": \"C29\",\n    \"email\": \"c29_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 55,\n    \"nombre\": \"C20\",\n    \"email\": \"c20_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 34,\n    \"nombre\": \"Luis\",\n    \"email\": \"luis1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 35,\n    \"nombre\": \"C0\",\n    \"email\": \"c0_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 36,\n    \"nombre\": \"C1\",\n    \"email\": \"c1_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 37,\n    \"nombre\": \"C2\",\n    \"email\": \"c2_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 38,\n    \"nombre\": \"C3\",\n    \"email\": \"c3_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 39,\n    \"nombre\": \"C4\",\n    \"email\": \"c4_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 40,\n    \"nombre\": \"C5\",\n    \"email\": \"c5_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 41,\n    \"nombre\": \"C6\",\n    \"email\": \"c6_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 42,\n    \"nombre\": \"C7\",\n    \"email\": \"c7_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 43,\n    \"nombre\": \"C8\",\n    \"email\": \"c8_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 44,\n    \"nombre\": \"C9\",\n    \"email\": \"c9_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 45,\n    \"nombre\": \"C10\",\n    \"email\": \"c10_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 46,\n    \"nombre\": \"C11\",\n    \"email\": \"c11_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 47,\n    \"nombre\": \"C12\",\n    \"email\": \"c12_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 48,\n    \"nombre\": \"C13\",\n    \"email\": \"c13_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 49,\n    \"nombre\": \"C14\",\n    \"email\": \"c14_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 50,\n    \"nombre\": \"C15\",\n    \"email\": \"c15_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 51,\n    \"nombre\": \"C16\",\n    \"email\": \"c16_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 52,\n    \"nombre\": \"C17\",\n    \"email\": \"c17_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 53,\n    \"nombre\": \"C18\",\n    \"email\": \"c18_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 56,\n    \"nombre\": \"C21\",\n    \"email\": \"c21_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 57,\n    \"nombre\": \"C22\",\n    \"email\": \"c22_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 58,\n    \"nombre\": \"C23\",\n    \"email\": \"c23_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 59,\n    \"nombre\": \"C24\",\n    \"email\": \"c24_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 60,\n    \"nombre\": \"C25\",\n    \"email\": \"c25_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 61,\n    \"nombre\": \"C26\",\n    \"email\": \"c26_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 62,\n    \"nombre\": \"C27\",\n    \"email\": \"c27_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 63,\n    \"nombre\": \"C28\",\n    \"email\": \"c28_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 64,\n    \"nombre\": \"C29\",\n    \"email\": \"c29_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 65,\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"ana448051920@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  }\n]"
+              "body": "[\n  {\n    \"id\": 1,\n    \"nombre\": \"Administrador\",\n    \"email\": \"admin@biblioteca.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_ADMIN\"\n    ]\n  },\n  {\n    \"id\": 2,\n    \"nombre\": \"Lector de Prueba\",\n    \"email\": \"lector@biblioteca.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 54,\n    \"nombre\": \"C19\",\n    \"email\": \"c19_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 3,\n    \"nombre\": \"Luis\",\n    \"email\": \"luis1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 4,\n    \"nombre\": \"C0\",\n    \"email\": \"c0_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 5,\n    \"nombre\": \"C1\",\n    \"email\": \"c1_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 6,\n    \"nombre\": \"C2\",\n    \"email\": \"c2_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 7,\n    \"nombre\": \"C3\",\n    \"email\": \"c3_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 8,\n    \"nombre\": \"C4\",\n    \"email\": \"c4_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 9,\n    \"nombre\": \"C5\",\n    \"email\": \"c5_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 10,\n    \"nombre\": \"C6\",\n    \"email\": \"c6_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 11,\n    \"nombre\": \"C7\",\n    \"email\": \"c7_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 12,\n    \"nombre\": \"C8\",\n    \"email\": \"c8_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 13,\n    \"nombre\": \"C9\",\n    \"email\": \"c9_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 14,\n    \"nombre\": \"C10\",\n    \"email\": \"c10_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 15,\n    \"nombre\": \"C11\",\n    \"email\": \"c11_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 16,\n    \"nombre\": \"C12\",\n    \"email\": \"c12_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 17,\n    \"nombre\": \"C13\",\n    \"email\": \"c13_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 18,\n    \"nombre\": \"C14\",\n    \"email\": \"c14_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 19,\n    \"nombre\": \"C15\",\n    \"email\": \"c15_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 20,\n    \"nombre\": \"C16\",\n    \"email\": \"c16_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 21,\n    \"nombre\": \"C17\",\n    \"email\": \"c17_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 22,\n    \"nombre\": \"C18\",\n    \"email\": \"c18_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 23,\n    \"nombre\": \"C19\",\n    \"email\": \"c19_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 24,\n    \"nombre\": \"C20\",\n    \"email\": \"c20_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 25,\n    \"nombre\": \"C21\",\n    \"email\": \"c21_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 26,\n    \"nombre\": \"C22\",\n    \"email\": \"c22_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 27,\n    \"nombre\": \"C23\",\n    \"email\": \"c23_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 28,\n    \"nombre\": \"C24\",\n    \"email\": \"c24_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 29,\n    \"nombre\": \"C25\",\n    \"email\": \"c25_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 30,\n    \"nombre\": \"C26\",\n    \"email\": \"c26_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 31,\n    \"nombre\": \"C27\",\n    \"email\": \"c27_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 32,\n    \"nombre\": \"C28\",\n    \"email\": \"c28_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 33,\n    \"nombre\": \"C29\",\n    \"email\": \"c29_1796447879@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 55,\n    \"nombre\": \"C20\",\n    \"email\": \"c20_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 34,\n    \"nombre\": \"Luis\",\n    \"email\": \"luis1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 35,\n    \"nombre\": \"C0\",\n    \"email\": \"c0_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 36,\n    \"nombre\": \"C1\",\n    \"email\": \"c1_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 37,\n    \"nombre\": \"C2\",\n    \"email\": \"c2_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 38,\n    \"nombre\": \"C3\",\n    \"email\": \"c3_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 39,\n    \"nombre\": \"C4\",\n    \"email\": \"c4_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 40,\n    \"nombre\": \"C5\",\n    \"email\": \"c5_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 41,\n    \"nombre\": \"C6\",\n    \"email\": \"c6_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 42,\n    \"nombre\": \"C7\",\n    \"email\": \"c7_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 43,\n    \"nombre\": \"C8\",\n    \"email\": \"c8_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 44,\n    \"nombre\": \"C9\",\n    \"email\": \"c9_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 45,\n    \"nombre\": \"C10\",\n    \"email\": \"c10_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 46,\n    \"nombre\": \"C11\",\n    \"email\": \"c11_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 47,\n    \"nombre\": \"C12\",\n    \"email\": \"c12_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 48,\n    \"nombre\": \"C13\",\n    \"email\": \"c13_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 49,\n    \"nombre\": \"C14\",\n    \"email\": \"c14_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 50,\n    \"nombre\": \"C15\",\n    \"email\": \"c15_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 51,\n    \"nombre\": \"C16\",\n    \"email\": \"c16_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 52,\n    \"nombre\": \"C17\",\n    \"email\": \"c17_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 53,\n    \"nombre\": \"C18\",\n    \"email\": \"c18_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 56,\n    \"nombre\": \"C21\",\n    \"email\": \"c21_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 57,\n    \"nombre\": \"C22\",\n    \"email\": \"c22_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 58,\n    \"nombre\": \"C23\",\n    \"email\": \"c23_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 59,\n    \"nombre\": \"C24\",\n    \"email\": \"c24_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 60,\n    \"nombre\": \"C25\",\n    \"email\": \"c25_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 61,\n    \"nombre\": \"C26\",\n    \"email\": \"c26_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 62,\n    \"nombre\": \"C27\",\n    \"email\": \"c27_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 63,\n    \"nombre\": \"C28\",\n    \"email\": \"c28_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 64,\n    \"nombre\": \"C29\",\n    \"email\": \"c29_1796447949@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 66,\n    \"nombre\": \"Bibliotecario\",\n    \"email\": \"biblio448051920@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_ADMIN\"\n    ]\n  },\n  {\n    \"id\": 110,\n    \"nombre\": \"C7\",\n    \"email\": \"c7_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 65,\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"ana448051920@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 68,\n    \"nombre\": \"Bibliotecario\",\n    \"email\": \"biblio448053303@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_ADMIN\"\n    ]\n  },\n  {\n    \"id\": 111,\n    \"nombre\": \"C8\",\n    \"email\": \"c8_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 67,\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"ana448053303@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 112,\n    \"nombre\": \"C9\",\n    \"email\": \"c9_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 69,\n    \"nombre\": \"Luis\",\n    \"email\": \"luis1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 70,\n    \"nombre\": \"C0\",\n    \"email\": \"c0_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 71,\n    \"nombre\": \"C1\",\n    \"email\": \"c1_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 72,\n    \"nombre\": \"C2\",\n    \"email\": \"c2_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 73,\n    \"nombre\": \"C3\",\n    \"email\": \"c3_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 74,\n    \"nombre\": \"C4\",\n    \"email\": \"c4_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 75,\n    \"nombre\": \"C5\",\n    \"email\": \"c5_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 76,\n    \"nombre\": \"C6\",\n    \"email\": \"c6_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 77,\n    \"nombre\": \"C7\",\n    \"email\": \"c7_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 78,\n    \"nombre\": \"C8\",\n    \"email\": \"c8_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 79,\n    \"nombre\": \"C9\",\n    \"email\": \"c9_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 80,\n    \"nombre\": \"C10\",\n    \"email\": \"c10_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 81,\n    \"nombre\": \"C11\",\n    \"email\": \"c11_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 82,\n    \"nombre\": \"C12\",\n    \"email\": \"c12_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 83,\n    \"nombre\": \"C13\",\n    \"email\": \"c13_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 84,\n    \"nombre\": \"C14\",\n    \"email\": \"c14_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 85,\n    \"nombre\": \"C15\",\n    \"email\": \"c15_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 86,\n    \"nombre\": \"C16\",\n    \"email\": \"c16_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 87,\n    \"nombre\": \"C17\",\n    \"email\": \"c17_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 88,\n    \"nombre\": \"C18\",\n    \"email\": \"c18_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 89,\n    \"nombre\": \"C19\",\n    \"email\": \"c19_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 90,\n    \"nombre\": \"C20\",\n    \"email\": \"c20_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 91,\n    \"nombre\": \"C21\",\n    \"email\": \"c21_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 92,\n    \"nombre\": \"C22\",\n    \"email\": \"c22_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 93,\n    \"nombre\": \"C23\",\n    \"email\": \"c23_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 94,\n    \"nombre\": \"C24\",\n    \"email\": \"c24_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 95,\n    \"nombre\": \"C25\",\n    \"email\": \"c25_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 96,\n    \"nombre\": \"C26\",\n    \"email\": \"c26_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 97,\n    \"nombre\": \"C27\",\n    \"email\": \"c27_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 98,\n    \"nombre\": \"C28\",\n    \"email\": \"c28_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 99,\n    \"nombre\": \"C29\",\n    \"email\": \"c29_1796448208@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 101,\n    \"nombre\": \"Bibliotecario\",\n    \"email\": \"biblio448213194@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_ADMIN\"\n    ]\n  },\n  {\n    \"id\": 113,\n    \"nombre\": \"C10\",\n    \"email\": \"c10_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 100,\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"ana448213194@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 114,\n    \"nombre\": \"C11\",\n    \"email\": \"c11_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 102,\n    \"nombre\": \"Luis\",\n    \"email\": \"luis1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 103,\n    \"nombre\": \"C0\",\n    \"email\": \"c0_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 104,\n    \"nombre\": \"C1\",\n    \"email\": \"c1_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 105,\n    \"nombre\": \"C2\",\n    \"email\": \"c2_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 106,\n    \"nombre\": \"C3\",\n    \"email\": \"c3_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 107,\n    \"nombre\": \"C4\",\n    \"email\": \"c4_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 108,\n    \"nombre\": \"C5\",\n    \"email\": \"c5_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 109,\n    \"nombre\": \"C6\",\n    \"email\": \"c6_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 115,\n    \"nombre\": \"C12\",\n    \"email\": \"c12_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 116,\n    \"nombre\": \"C13\",\n    \"email\": \"c13_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 117,\n    \"nombre\": \"C14\",\n    \"email\": \"c14_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 118,\n    \"nombre\": \"C15\",\n    \"email\": \"c15_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 119,\n    \"nombre\": \"C16\",\n    \"email\": \"c16_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 120,\n    \"nombre\": \"C17\",\n    \"email\": \"c17_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 121,\n    \"nombre\": \"C18\",\n    \"email\": \"c18_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 122,\n    \"nombre\": \"C19\",\n    \"email\": \"c19_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 123,\n    \"nombre\": \"C20\",\n    \"email\": \"c20_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 124,\n    \"nombre\": \"C21\",\n    \"email\": \"c21_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 125,\n    \"nombre\": \"C22\",\n    \"email\": \"c22_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 126,\n    \"nombre\": \"C23\",\n    \"email\": \"c23_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 127,\n    \"nombre\": \"C24\",\n    \"email\": \"c24_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 128,\n    \"nombre\": \"C25\",\n    \"email\": \"c25_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 129,\n    \"nombre\": \"C26\",\n    \"email\": \"c26_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 130,\n    \"nombre\": \"C27\",\n    \"email\": \"c27_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 131,\n    \"nombre\": \"C28\",\n    \"email\": \"c28_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 132,\n    \"nombre\": \"C29\",\n    \"email\": \"c29_1796465220@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  },\n  {\n    \"id\": 133,\n    \"nombre\": \"Ana Pérez\",\n    \"email\": \"ana465264980@uni.edu\",\n    \"activo\": true,\n    \"roles\": [\n      \"ROLE_USUARIO\"\n    ]\n  }\n]"
             }
           ]
         },
@@ -2271,7 +2271,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:53.0312651\",\n  \"status\": 403,\n  \"error\": \"Forbidden\",\n  \"mensaje\": \"No tienes permisos para acceder a este recurso\",\n  \"ruta\": \"/api/usuarios\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:46.2050985\",\n  \"status\": 403,\n  \"error\": \"Forbidden\",\n  \"mensaje\": \"No tienes permisos para acceder a este recurso\",\n  \"ruta\": \"/api/usuarios\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -2358,7 +2358,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 66,\n  \"nombre\": \"Bibliotecario\",\n  \"email\": \"biblio448051920@uni.edu\",\n  \"activo\": true,\n  \"roles\": [\n    \"ROLE_ADMIN\"\n  ]\n}"
+              "body": "{\n  \"id\": 134,\n  \"nombre\": \"Bibliotecario\",\n  \"email\": \"biblio465264980@uni.edu\",\n  \"activo\": true,\n  \"roles\": [\n    \"ROLE_ADMIN\"\n  ]\n}"
             }
           ]
         },
@@ -2445,7 +2445,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:53.1265212\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"mensaje\": \"Rol inválido: ROLE_JEFE. Use ROLE_ADMIN o ROLE_USUARIO\",\n  \"ruta\": \"/api/usuarios\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:46.3044243\",\n  \"status\": 400,\n  \"error\": \"Bad Request\",\n  \"mensaje\": \"Rol inválido: ROLE_JEFE. Use ROLE_ADMIN o ROLE_USUARIO\",\n  \"ruta\": \"/api/usuarios\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -2504,7 +2504,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 65,\n  \"nombre\": \"Ana Pérez\",\n  \"email\": \"ana448051920@uni.edu\",\n  \"activo\": false,\n  \"roles\": [\n    \"ROLE_USUARIO\"\n  ]\n}"
+              "body": "{\n  \"id\": 133,\n  \"nombre\": \"Ana Pérez\",\n  \"email\": \"ana465264980@uni.edu\",\n  \"activo\": false,\n  \"roles\": [\n    \"ROLE_USUARIO\"\n  ]\n}"
             }
           ]
         },
@@ -2563,7 +2563,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:53.1532992\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"mensaje\": \"Token ausente, inválido o expirado\",\n  \"ruta\": \"/api/usuarios/me\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:46.333215\",\n  \"status\": 401,\n  \"error\": \"Unauthorized\",\n  \"mensaje\": \"Token ausente, inválido o expirado\",\n  \"ruta\": \"/api/usuarios/me\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -2622,7 +2622,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"id\": 65,\n  \"nombre\": \"Ana Pérez\",\n  \"email\": \"ana448051920@uni.edu\",\n  \"activo\": true,\n  \"roles\": [\n    \"ROLE_USUARIO\"\n  ]\n}"
+              "body": "{\n  \"id\": 133,\n  \"nombre\": \"Ana Pérez\",\n  \"email\": \"ana465264980@uni.edu\",\n  \"activo\": true,\n  \"roles\": [\n    \"ROLE_USUARIO\"\n  ]\n}"
             }
           ]
         }
@@ -2686,7 +2686,7 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:53.1812137\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"mensaje\": \"La ruta no existe\",\n  \"ruta\": \"/api/noexiste\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:46.3641634\",\n  \"status\": 404,\n  \"error\": \"Not Found\",\n  \"mensaje\": \"La ruta no existe\",\n  \"ruta\": \"/api/noexiste\",\n  \"detalles\": null\n}"
             }
           ]
         },
@@ -2745,7 +2745,74 @@
                   "value": "application/json"
                 }
               ],
-              "body": "{\n  \"timestamp\": \"2026-12-05T00:20:53.1909906\",\n  \"status\": 405,\n  \"error\": \"Method Not Allowed\",\n  \"mensaje\": \"El método DELETE no está permitido en esta ruta\",\n  \"ruta\": \"/api/prestamos\",\n  \"detalles\": null\n}"
+              "body": "{\n  \"timestamp\": \"2026-12-05T05:07:46.3750884\",\n  \"status\": 405,\n  \"error\": \"Method Not Allowed\",\n  \"mensaje\": \"El método DELETE no está permitido en esta ruta\",\n  \"ruta\": \"/api/prestamos\",\n  \"detalles\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "6. Tipo de cambio",
+      "item": [
+        {
+          "name": "Tipo de cambio del día (API externa)",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": "{{baseUrl}}/api/tipo-cambio",
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{userToken}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "description": "Consulta https://open.er-api.com con RestTemplate. Necesita internet; si la API externa no responde en 3 segundos, la respuesta es 503."
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test('Responde 200', () => pm.response.to.have.status(200));",
+                  "pm.test('Trae el valor en soles', () => pm.expect(pm.response.json().valor).to.be.above(0));"
+                ]
+              }
+            }
+          ],
+          "response": [
+            {
+              "name": "Ejemplo 200",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": "{{baseUrl}}/api/tipo-cambio",
+                "auth": {
+                  "type": "bearer",
+                  "bearer": [
+                    {
+                      "key": "token",
+                      "value": "{{userToken}}",
+                      "type": "string"
+                    }
+                  ]
+                },
+                "description": "Consulta https://open.er-api.com con RestTemplate. Necesita internet; si la API externa no responde en 3 segundos, la respuesta es 503."
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": "json",
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                }
+              ],
+              "body": "{\n  \"monedaOrigen\": \"USD\",\n  \"monedaDestino\": \"PEN\",\n  \"valor\": 3.478524,\n  \"consultadoEn\": \"2026-12-05T05:07:47.2513523\"\n}"
             }
           ]
         }

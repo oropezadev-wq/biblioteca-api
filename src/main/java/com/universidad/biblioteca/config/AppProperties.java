@@ -21,8 +21,17 @@ import java.util.List;
 public record AppProperties(
         @Valid @NotNull Jwt jwt,
         @Valid @NotNull Cors cors,
-        @Valid @NotNull Admin admin
+        @Valid @NotNull Admin admin,
+        @Valid @NotNull TipoCambio tipoCambio
 ) {
+
+    /** API externa de tipo de cambio: dirección, moneda que se lee y segundos máximos de espera. */
+    public record TipoCambio(
+            @NotBlank String url,
+            @NotBlank String moneda,
+            @Positive int timeoutSegundos
+    ) {
+    }
 
     /** Clave en Base64 para firmar los tokens y cuántos minutos dura cada tipo de token. */
     public record Jwt(
