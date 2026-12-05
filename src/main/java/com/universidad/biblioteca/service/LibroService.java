@@ -1,6 +1,6 @@
 package com.universidad.biblioteca.service;
 
-import com.universidad.biblioteca.dto.Dtos.*;
+import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.Libro;
 import com.universidad.biblioteca.exception.ConflictException;
 import com.universidad.biblioteca.exception.ResourceNotFoundException;

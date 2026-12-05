@@ -1,6 +1,6 @@
 package com.universidad.biblioteca.service;
 
-import com.universidad.biblioteca.dto.Dtos.*;
+import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.RolNombre;
 import com.universidad.biblioteca.entity.Usuario;
 import com.universidad.biblioteca.repository.UsuarioRepository;
