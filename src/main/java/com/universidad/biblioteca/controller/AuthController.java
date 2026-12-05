@@ -10,6 +10,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+/** Endpoints públicos de autenticación: registro, login y refresco de tokens. */
 @RestController
 @RequestMapping("/api/auth")
 @RequiredArgsConstructor

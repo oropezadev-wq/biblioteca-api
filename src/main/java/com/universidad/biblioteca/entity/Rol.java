@@ -3,6 +3,7 @@ package com.universidad.biblioteca.entity;
 import jakarta.persistence.*;
 import lombok.*;
 
+/** Rol guardado en la tabla roles; se relaciona con usuarios mediante usuario_roles. */
 @Entity
 @Table(name = "roles")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder

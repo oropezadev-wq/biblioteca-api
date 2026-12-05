@@ -15,6 +15,7 @@ import org.springframework.stereotype.Service;
 
 import java.util.Set;
 
+/** Registro, login y refresco de tokens. */
 @Service
 @RequiredArgsConstructor
 public class AuthService {

@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+/** Catálogo de libros: todos consultan; solo ADMIN agrega, edita o elimina. */
 @RestController
 @RequestMapping("/api/libros")
 @RequiredArgsConstructor

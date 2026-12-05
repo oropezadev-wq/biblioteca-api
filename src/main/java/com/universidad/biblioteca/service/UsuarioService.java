@@ -19,6 +19,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/** Creación y consulta de usuarios; convierte la entidad en UsuarioResponse para no exponer la contraseña. */
 @Service
 @RequiredArgsConstructor
 public class UsuarioService {

@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/** Préstamos y devoluciones (ADMIN) e historial propio (cualquier usuario con sesión). */
 @RestController
 @RequestMapping("/api/prestamos")
 @RequiredArgsConstructor

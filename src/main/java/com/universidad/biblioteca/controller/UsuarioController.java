@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/** Perfil propio y gestión de cuentas (ADMIN). */
 @RestController
 @RequestMapping("/api/usuarios")
 @RequiredArgsConstructor

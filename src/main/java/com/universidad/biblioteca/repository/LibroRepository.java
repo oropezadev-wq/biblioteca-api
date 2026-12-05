@@ -11,6 +11,7 @@ import org.springframework.data.repository.query.Param;
 
 import java.util.Optional;
 
+/** Acceso a la tabla libros. Spring Data genera las consultas a partir del nombre de cada método. */
 public interface LibroRepository extends JpaRepository<Libro, Long> {
     boolean existsByIsbn(String isbn);
     Page<Libro> findByTituloContainingIgnoreCaseOrAutorContainingIgnoreCase(String titulo, String autor, Pageable pageable);

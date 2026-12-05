@@ -8,6 +8,7 @@ import io.swagger.v3.oas.models.security.SecurityScheme;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 
+/** Datos de la documentación Swagger y el botón Authorize para enviar el token JWT. */
 @Configuration
 public class OpenApiConfig {
 
