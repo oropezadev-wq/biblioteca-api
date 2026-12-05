@@ -36,6 +36,6 @@ public class AuthService {
     }
 
     private AuthResponse respuesta(Usuario u) {
-        return new AuthResponse(jwtService.generarToken(u), "Bearer", jwtService.getExpirationMs(), UsuarioService.toResponse(u));
+        return new AuthResponse(jwtService.generarToken(u), "Bearer", jwtService.getExpirationMinutes(), UsuarioService.toResponse(u));
     }
 }

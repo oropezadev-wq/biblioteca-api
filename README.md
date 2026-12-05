@@ -48,7 +48,7 @@ Los valores por defecto están en `src/main/resources/application.properties` y 
 | `DB_USER` | `postgres` |
 | `DB_PASSWORD` | `postgres` |
 | `JWT_SECRET` | (Base64, cambiar en producción) |
-| `JWT_EXPIRATION_MS` | `86400000` (24 h) |
+| `JWT_EXPIRATION_MINUTES` | `60` |
 | `ADMIN_EMAIL` / `ADMIN_PASSWORD` | `admin@biblioteca.edu` / `Admin123*` |
 
 ### 4. Ejecutar
