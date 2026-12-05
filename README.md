@@ -7,7 +7,7 @@ Spring Boot 3.3 · Spring Web · Spring Data JPA (Hibernate) · Spring Security 
 
 ## Requisitos previos
 - JDK 17+
-- Maven 3.9+ (o usar tu IDE)
+- Maven no hace falta: el proyecto trae el wrapper `mvnw`
 - PostgreSQL 14+ (o Docker)
 
 ## Instalación y ejecución
@@ -29,6 +29,16 @@ CREATE DATABASE biblioteca_db;
 ```
 Las tablas se crean automáticamente al iniciar (`spring.jpa.hibernate.ddl-auto=update`).
 
+**Scripts SQL de respaldo** (`src/main/resources/database/`): sirven para crear la base a mano, sin depender de Hibernate. Usan el esquema `public` y se pueden ejecutar más de una vez.
+
+| Script | Qué hace | Cómo se ejecuta |
+|---|---|---|
+| `01_crear_base_de_datos.sql` | Crea `biblioteca_db` | `psql -U postgres -f 01_crear_base_de_datos.sql` |
+| `02_tablas.sql` | Crea las 5 tablas con sus claves y relaciones | `psql -U postgres -d biblioteca_db -f 02_tablas.sql` |
+| `03_datos_iniciales.sql` | Roles, 2 usuarios de prueba y 4 libros | `psql -U postgres -d biblioteca_db -f 03_datos_iniciales.sql` |
+
+Usuarios de prueba del script 03: `admin@biblioteca.edu` / `Admin123*` (ADMIN) y `lector@biblioteca.edu` / `Lector123*` (USUARIO).
+
 ### 3. Configuración
 Los valores por defecto están en `src/main/resources/application.properties` y se pueden sobreescribir con variables de entorno:
 
@@ -43,7 +53,7 @@ Los valores por defecto están en `src/main/resources/application.properties` y 
 
 ### 4. Ejecutar
 ```bash
-mvn spring-boot:run
+./mvnw spring-boot:run        # Windows: mvnw.cmd spring-boot:run
 ```
 La API queda en `http://localhost:8080`.
 
