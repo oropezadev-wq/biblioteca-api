@@ -11,6 +11,7 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 
+/** Beans de autenticación: cómo se busca un usuario por correo, el cifrado BCrypt de contraseñas y el AuthenticationManager del login. */
 @Configuration
 @RequiredArgsConstructor
 public class ApplicationConfig {

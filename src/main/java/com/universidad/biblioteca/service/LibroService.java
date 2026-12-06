@@ -1,21 +1,24 @@
 package com.universidad.biblioteca.service;
 
-import com.universidad.biblioteca.dto.Dtos.*;
+import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.Libro;
 import com.universidad.biblioteca.exception.ConflictException;
 import com.universidad.biblioteca.exception.ResourceNotFoundException;
 import com.universidad.biblioteca.repository.LibroRepository;
+import com.universidad.biblioteca.repository.PrestamoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+/** Reglas del catálogo: ISBN único y no quitar ejemplares que están prestados. */
 @Service
 @RequiredArgsConstructor
 public class LibroService {
 
     private final LibroRepository libroRepository;
+    private final PrestamoRepository prestamoRepository;
 
     static LibroResponse toResponse(Libro l) {
         return new LibroResponse(l.getId(), l.getTitulo(), l.getAutor(), l.getIsbn(), l.getCategoria(),
@@ -73,8 +76,18 @@ public class LibroService {
         if (l.getEjemplaresDisponibles() < l.getEjemplaresTotales()) {
             throw new ConflictException("No se puede eliminar: hay ejemplares prestados");
         }
+        if (prestamoRepository.existsByLibroId(id)) {
+            // Borrarlo dejaría préstamos sin libro: se conserva para no perder el historial
+            throw new ConflictException("No se puede eliminar: el libro tiene préstamos en el historial");
+        }
         libroRepository.delete(l);
         libroRepository.flush();
+    }
+
+    /** Igual que buscar, pero bloquea la fila del libro hasta que termine la transacción (ver LibroRepository). */
+    public Libro buscarParaActualizar(Long id) {
+        return libroRepository.buscarParaActualizar(id)
+                .orElseThrow(() -> new ResourceNotFoundException("Libro no encontrado con id " + id));
     }
 
     public Libro buscar(Long id) {

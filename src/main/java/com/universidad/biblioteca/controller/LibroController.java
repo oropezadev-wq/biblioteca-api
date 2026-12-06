@@ -1,6 +1,6 @@
 package com.universidad.biblioteca.controller;
 
-import com.universidad.biblioteca.dto.Dtos.*;
+import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.service.LibroService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+/** Catálogo de libros: todos consultan; solo ADMIN agrega, edita o elimina. */
 @RestController
 @RequestMapping("/api/libros")
 @RequiredArgsConstructor

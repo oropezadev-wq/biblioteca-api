@@ -1,6 +1,6 @@
 package com.universidad.biblioteca.controller;
 
-import com.universidad.biblioteca.dto.Dtos.*;
+import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.EstadoPrestamo;
 import com.universidad.biblioteca.entity.Usuario;
 import com.universidad.biblioteca.service.PrestamoService;
@@ -16,6 +16,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/** Préstamos y devoluciones (ADMIN) e historial propio (cualquier usuario con sesión). */
 @RestController
 @RequestMapping("/api/prestamos")
 @RequiredArgsConstructor
@@ -43,6 +44,13 @@ public class PrestamoController {
     @GetMapping
     public List<PrestamoResponse> listar(@RequestParam(required = false) EstadoPrestamo estado) {
         return prestamoService.listarTodos(estado);
+    }
+
+    @Operation(summary = "Préstamos activos con la fecha límite vencida (solo ADMIN)")
+    @PreAuthorize("hasRole('ADMIN')")
+    @GetMapping("/vencidos")
+    public List<PrestamoResponse> vencidos() {
+        return prestamoService.vencidos();
     }
 
     @Operation(summary = "Historial de préstamos de un usuario (solo ADMIN)")

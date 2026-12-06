@@ -1,6 +1,6 @@
 package com.universidad.biblioteca.controller;
 
-import com.universidad.biblioteca.dto.Dtos.*;
+import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.Usuario;
 import com.universidad.biblioteca.service.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;
@@ -15,6 +15,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
+/** Perfil propio y gestión de cuentas (ADMIN). */
 @RestController
 @RequestMapping("/api/usuarios")
 @RequiredArgsConstructor

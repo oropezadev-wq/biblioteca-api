@@ -1,9 +1,10 @@
 package com.universidad.biblioteca.service;
 
-import com.universidad.biblioteca.dto.Dtos.*;
+import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.Rol;
 import com.universidad.biblioteca.entity.RolNombre;
 import com.universidad.biblioteca.entity.Usuario;
+import com.universidad.biblioteca.exception.BadRequestException;
 import com.universidad.biblioteca.exception.ConflictException;
 import com.universidad.biblioteca.exception.ResourceNotFoundException;
 import com.universidad.biblioteca.repository.RolRepository;
@@ -18,6 +19,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
+/** Creación y consulta de usuarios; convierte la entidad en UsuarioResponse para no exponer la contraseña. */
 @Service
 @RequiredArgsConstructor
 public class UsuarioService {
@@ -31,10 +33,12 @@ public class UsuarioService {
                 u.getRoles().stream().map(r -> r.getNombre().name()).collect(Collectors.toSet()));
     }
 
+    /** Crea la cuenta con la contraseña cifrada. El correo se guarda en minúsculas para que no se repita. */
     @Transactional
     public Usuario crear(String nombre, String email, String password, Set<RolNombre> roles) {
-        if (usuarioRepository.existsByEmail(email)) {
-            throw new ConflictException("Ya existe un usuario con el email " + email);
+        String correo = normalizarEmail(email);
+        if (usuarioRepository.existsByEmail(correo)) {
+            throw new ConflictException("Ya existe un usuario con el email " + correo);
         }
         Set<Rol> entidades = new HashSet<>();
         for (RolNombre n : roles) {
@@ -42,7 +46,7 @@ public class UsuarioService {
                     .orElseThrow(() -> new ResourceNotFoundException("Rol no encontrado: " + n)));
         }
         return usuarioRepository.save(Usuario.builder()
-                .nombre(nombre).email(email)
+                .nombre(nombre).email(correo)
                 .password(passwordEncoder.encode(password))
                 .roles(entidades).build());
     }
@@ -54,7 +58,7 @@ public class UsuarioService {
             try {
                 roles.add(RolNombre.valueOf(r.toUpperCase()));
             } catch (IllegalArgumentException e) {
-                throw new ResourceNotFoundException("Rol inválido: " + r + ". Use ROLE_ADMIN o ROLE_USUARIO");
+                throw new BadRequestException("Rol inválido: " + r + ". Use ROLE_ADMIN o ROLE_USUARIO");
             }
         }
         return toResponse(crear(req.nombre(), req.email(), req.password(), roles));
@@ -75,6 +79,11 @@ public class UsuarioService {
         Usuario u = buscar(id);
         u.setActivo(activo);
         return toResponse(usuarioRepository.save(u));
+    }
+
+    /** "Ana@Uni.edu " y "ana@uni.edu" son el mismo correo. */
+    public static String normalizarEmail(String email) {
+        return email.trim().toLowerCase();
     }
 
     public Usuario buscar(Long id) {

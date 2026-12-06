@@ -1,6 +1,9 @@
 package com.universidad.biblioteca.entity;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 import lombok.*;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -8,6 +11,10 @@ import org.springframework.security.core.userdetails.UserDetails;
 
 import java.util.*;
 
+/**
+ * Usuario que inicia sesión. Implementa UserDetails para que Spring Security lo use directamente:
+ * el "username" es el correo y los roles se convierten en permisos (authorities).
+ */
 @Entity
 @Table(name = "usuarios")
 @Getter @Setter @NoArgsConstructor @AllArgsConstructor @Builder
@@ -17,12 +24,16 @@ public class Usuario implements UserDetails {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank @Size(max = 100)
     @Column(nullable = false, length = 100)
     private String nombre;
 
+    @NotBlank @Email @Size(max = 120)
     @Column(nullable = false, unique = true, length = 120)
     private String email;
 
+    // Se guarda el hash BCrypt, nunca la contraseña en texto
+    @NotBlank
     @Column(nullable = false)
     private String password;
 
