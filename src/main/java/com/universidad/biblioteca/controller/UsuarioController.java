@@ -2,6 +2,7 @@ package com.universidad.biblioteca.controller;
 
 import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.Usuario;
+import com.universidad.biblioteca.mapper.UsuarioMapper;
 import com.universidad.biblioteca.service.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -24,11 +25,12 @@ import java.util.List;
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
+    private final UsuarioMapper usuarioMapper;
 
     @Operation(summary = "Ver mi perfil (ADMIN y USUARIO)")
     @GetMapping("/me")
     public UsuarioResponse me(@AuthenticationPrincipal Usuario actual) {
-        return UsuarioService.toResponse(actual);
+        return usuarioMapper.toResponse(actual);
     }
 
     @Operation(summary = "Listar usuarios o buscarlos por nombre con ?nombre= (solo ADMIN)")

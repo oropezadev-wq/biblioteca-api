@@ -7,6 +7,7 @@ import com.universidad.biblioteca.entity.Usuario;
 import com.universidad.biblioteca.exception.BadRequestException;
 import com.universidad.biblioteca.exception.ConflictException;
 import com.universidad.biblioteca.exception.ResourceNotFoundException;
+import com.universidad.biblioteca.mapper.UsuarioMapper;
 import com.universidad.biblioteca.repository.PrestamoRepository;
 import com.universidad.biblioteca.repository.RolRepository;
 import com.universidad.biblioteca.repository.UsuarioRepository;
@@ -18,7 +19,6 @@ import org.springframework.transaction.annotation.Transactional;
 import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.stream.Collectors;
 
 /** Creación, consulta, edición y eliminación de usuarios; convierte la entidad en UsuarioResponse para no exponer la contraseña. */
 @Service
@@ -29,11 +29,8 @@ public class UsuarioService {
     private final RolRepository rolRepository;
     private final PrestamoRepository prestamoRepository;
     private final PasswordEncoder passwordEncoder;
+    private final UsuarioMapper usuarioMapper;
 
-    public static UsuarioResponse toResponse(Usuario u) {
-        return new UsuarioResponse(u.getId(), u.getNombre(), u.getEmail(), u.isActivo(),
-                u.getRoles().stream().map(r -> r.getNombre().name()).collect(Collectors.toSet()));
-    }
 
     /** Crea la cuenta con la contraseña cifrada. El correo se guarda en minúsculas para que no se repita. */
     @Transactional
@@ -50,7 +47,7 @@ public class UsuarioService {
 
     @Transactional
     public UsuarioResponse crearComoAdmin(CrearUsuarioRequest req) {
-        return toResponse(crear(req.nombre(), req.email(), req.password(), convertirRoles(req.roles())));
+        return usuarioMapper.toResponse(crear(req.nombre(), req.email(), req.password(), convertirRoles(req.roles())));
     }
 
     /** Lista todos los usuarios o, si llega un nombre, solo los que lo contienen. */
@@ -59,7 +56,7 @@ public class UsuarioService {
         List<Usuario> usuarios = (nombre == null || nombre.isBlank())
                 ? usuarioRepository.findAll()
                 : usuarioRepository.findByNombreContainingIgnoreCaseOrderByNombre(nombre.trim());
-        return usuarios.stream().map(UsuarioService::toResponse).toList();
+        return usuarioMapper.toResponseList(usuarios);
     }
 
     /** Edita nombre, correo, roles y, si se envía, la contraseña. */
@@ -76,7 +73,7 @@ public class UsuarioService {
         if (req.password() != null) {
             u.setPassword(passwordEncoder.encode(req.password()));
         }
-        return toResponse(usuarioRepository.save(u));
+        return usuarioMapper.toResponse(usuarioRepository.save(u));
     }
 
     /**
@@ -98,14 +95,14 @@ public class UsuarioService {
 
     @Transactional(readOnly = true)
     public UsuarioResponse obtener(Long id) {
-        return toResponse(buscar(id));
+        return usuarioMapper.toResponse(buscar(id));
     }
 
     @Transactional
     public UsuarioResponse cambiarEstado(Long id, boolean activo) {
         Usuario u = buscar(id);
         u.setActivo(activo);
-        return toResponse(usuarioRepository.save(u));
+        return usuarioMapper.toResponse(usuarioRepository.save(u));
     }
 
     /** "Ana@Uni.edu " y "ana@uni.edu" son el mismo correo. */

@@ -6,7 +6,7 @@ Proyecto final del curso **Desarrollo de los Componentes del Negocio** (IDAT).
 
 ## Tecnologías
 
-Spring Boot 3.3 · Spring Web · Spring Data JPA (Hibernate) · Spring Security · JWT (jjwt 0.12) · PostgreSQL 16 · Bean Validation · Springdoc OpenAPI (Swagger) · Lombok · Maven (wrapper incluido)
+Spring Boot 3.3 · Spring Web · Spring Data JPA (Hibernate) · Spring Security · JWT (jjwt 0.12) · PostgreSQL 16 · Bean Validation · Springdoc OpenAPI (Swagger) · Lombok · MapStruct 1.6 · Maven (wrapper incluido)
 
 ## Requisitos previos
 
@@ -278,6 +278,7 @@ src/main/java/com/universidad/biblioteca/
 ├── dto/          Datos de entrada y salida, con validaciones
 ├── entity/       Entidades JPA
 ├── exception/    Excepciones propias y manejo centralizado de errores
+├── mapper/       MapStruct: de entidad a DTO (la implementación se genera al compilar)
 ├── repository/   Spring Data JPA y consultas JPQL propias
 ├── security/     JWT: servicio y filtro
 └── service/      Lógica de negocio
