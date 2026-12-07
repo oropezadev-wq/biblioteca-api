@@ -4,6 +4,7 @@ import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.*;
 import com.universidad.biblioteca.exception.ConflictException;
 import com.universidad.biblioteca.exception.ResourceNotFoundException;
+import com.universidad.biblioteca.mapper.PrestamoMapper;
 import com.universidad.biblioteca.repository.PrestamoRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -26,12 +27,8 @@ public class PrestamoService {
     private final PrestamoRepository prestamoRepository;
     private final LibroService libroService;
     private final UsuarioService usuarioService;
+    private final PrestamoMapper prestamoMapper;
 
-    static PrestamoResponse toResponse(Prestamo p) {
-        return new PrestamoResponse(p.getId(), p.getLibro().getId(), p.getLibro().getTitulo(),
-                p.getUsuario().getId(), p.getUsuario().getNombre(),
-                p.getFechaPrestamo(), p.getFechaLimite(), p.getFechaDevolucion(), p.getEstado());
-    }
 
     @Transactional
     public PrestamoResponse registrar(PrestamoRequest req) {
@@ -55,7 +52,7 @@ public class PrestamoService {
                 .fechaPrestamo(LocalDate.now())
                 .fechaLimite(LocalDate.now().plusDays(dias))
                 .estado(EstadoPrestamo.ACTIVO).build();
-        return toResponse(prestamoRepository.save(p));
+        return prestamoMapper.toResponse(prestamoRepository.save(p));
     }
 
     @Transactional
@@ -70,7 +67,7 @@ public class PrestamoService {
         // Se bloquea también el libro: dos devoluciones de préstamos distintos del mismo libro suman bien
         Libro libro = libroService.buscarParaActualizar(p.getLibro().getId());
         libro.setEjemplaresDisponibles(libro.getEjemplaresDisponibles() + 1);
-        return toResponse(prestamoRepository.save(p));
+        return prestamoMapper.toResponse(prestamoRepository.save(p));
     }
 
     @Transactional(readOnly = true)
@@ -78,20 +75,19 @@ public class PrestamoService {
         List<Prestamo> lista = estado == null
                 ? prestamoRepository.listarConDetalle()
                 : prestamoRepository.listarPorEstado(estado);
-        return lista.stream().map(PrestamoService::toResponse).toList();
+        return prestamoMapper.toResponseList(lista);
     }
 
     /** Préstamos activos que ya pasaron su fecha límite (para avisar al usuario). */
     @Transactional(readOnly = true)
     public List<PrestamoResponse> vencidos() {
-        return prestamoRepository.buscarVencidos(EstadoPrestamo.ACTIVO, LocalDate.now())
-                .stream().map(PrestamoService::toResponse).toList();
+        return prestamoMapper.toResponseList(
+                prestamoRepository.buscarVencidos(EstadoPrestamo.ACTIVO, LocalDate.now()));
     }
 
     @Transactional(readOnly = true)
     public List<PrestamoResponse> historialDeUsuario(Long usuarioId) {
         usuarioService.buscar(usuarioId);
-        return prestamoRepository.historialDeUsuario(usuarioId)
-                .stream().map(PrestamoService::toResponse).toList();
+        return prestamoMapper.toResponseList(prestamoRepository.historialDeUsuario(usuarioId));
     }
 }

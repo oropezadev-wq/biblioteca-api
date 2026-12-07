@@ -4,6 +4,7 @@ import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.RolNombre;
 import com.universidad.biblioteca.entity.Usuario;
 import com.universidad.biblioteca.exception.TokenInvalidoException;
+import com.universidad.biblioteca.mapper.UsuarioMapper;
 import com.universidad.biblioteca.repository.UsuarioRepository;
 import com.universidad.biblioteca.security.JwtService;
 import io.jsonwebtoken.Claims;
@@ -24,6 +25,7 @@ public class AuthService {
     private final UsuarioRepository usuarioRepository;
     private final AuthenticationManager authenticationManager;
     private final JwtService jwtService;
+    private final UsuarioMapper usuarioMapper;
 
     /** El registro público siempre crea usuarios con rol USUARIO. */
     public AuthResponse register(RegisterRequest req) {
@@ -63,6 +65,6 @@ public class AuthService {
 
     private AuthResponse respuesta(Usuario u) {
         return new AuthResponse(jwtService.generarAccessToken(u), jwtService.generarRefreshToken(u), "Bearer",
-                jwtService.getExpirationMinutes(), UsuarioService.toResponse(u));
+                jwtService.getExpirationMinutes(), usuarioMapper.toResponse(u));
     }
 }

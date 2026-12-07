@@ -4,6 +4,7 @@ import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.Libro;
 import com.universidad.biblioteca.exception.ConflictException;
 import com.universidad.biblioteca.exception.ResourceNotFoundException;
+import com.universidad.biblioteca.mapper.LibroMapper;
 import com.universidad.biblioteca.repository.LibroRepository;
 import com.universidad.biblioteca.repository.PrestamoRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,23 +20,20 @@ public class LibroService {
 
     private final LibroRepository libroRepository;
     private final PrestamoRepository prestamoRepository;
+    private final LibroMapper libroMapper;
 
-    static LibroResponse toResponse(Libro l) {
-        return new LibroResponse(l.getId(), l.getTitulo(), l.getAutor(), l.getIsbn(), l.getCategoria(),
-                l.getAnioPublicacion(), l.getEjemplaresTotales(), l.getEjemplaresDisponibles());
-    }
 
     @Transactional(readOnly = true)
     public Page<LibroResponse> listar(String q, Pageable pageable) {
         Page<Libro> page = (q == null || q.isBlank())
                 ? libroRepository.findAll(pageable)
                 : libroRepository.findByTituloContainingIgnoreCaseOrAutorContainingIgnoreCase(q, q, pageable);
-        return page.map(LibroService::toResponse);
+        return page.map(libroMapper::toResponse);
     }
 
     @Transactional(readOnly = true)
     public LibroResponse obtener(Long id) {
-        return toResponse(buscar(id));
+        return libroMapper.toResponse(buscar(id));
     }
 
     @Transactional
@@ -46,7 +44,7 @@ public class LibroService {
         Libro l = Libro.builder().titulo(r.titulo()).autor(r.autor()).isbn(r.isbn())
                 .categoria(r.categoria()).anioPublicacion(r.anioPublicacion())
                 .ejemplaresTotales(r.ejemplaresTotales()).ejemplaresDisponibles(r.ejemplaresTotales()).build();
-        return toResponse(libroRepository.save(l));
+        return libroMapper.toResponse(libroRepository.save(l));
     }
 
     @Transactional
@@ -67,7 +65,7 @@ public class LibroService {
         l.setAnioPublicacion(r.anioPublicacion());
         l.setEjemplaresTotales(r.ejemplaresTotales());
         l.setEjemplaresDisponibles(r.ejemplaresTotales() - prestados);
-        return toResponse(libroRepository.save(l));
+        return libroMapper.toResponse(libroRepository.save(l));
     }
 
     @Transactional

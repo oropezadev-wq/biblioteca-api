@@ -23,11 +23,11 @@ import java.io.IOException;
  * Reglas de seguridad de la API.
  * - Sin sesión (STATELESS): cada petición trae su token JWT en el encabezado Authorization.
  * - Qué rol puede usar cada ruta se define aquí, en un solo lugar. Los controladores repiten la regla con
- *   @PreAuthorize para que se vea junto a cada endpoint.
+ *   @PreAuthorize (o @Secured) para que se vea junto a cada endpoint.
  * - 401 (sin token o token inválido) y 403 (rol insuficiente) responden con el mismo JSON que el resto de errores.
  */
 @Configuration
-@EnableMethodSecurity
+@EnableMethodSecurity(securedEnabled = true) // activa @PreAuthorize y también @Secured
 @RequiredArgsConstructor
 public class SecurityConfig {
 

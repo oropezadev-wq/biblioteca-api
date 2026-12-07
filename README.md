@@ -6,7 +6,7 @@ Proyecto final del curso **Desarrollo de los Componentes del Negocio** (IDAT).
 
 ## Tecnologías
 
-Spring Boot 3.3 · Spring Web · Spring Data JPA (Hibernate) · Spring Security · JWT (jjwt 0.12) · PostgreSQL 16 · Bean Validation · Springdoc OpenAPI (Swagger) · Lombok · Maven (wrapper incluido)
+Spring Boot 3.3 · Spring Web · Spring Data JPA (Hibernate) · Spring Security · JWT (jjwt 0.12) · PostgreSQL 16 · Bean Validation · Springdoc OpenAPI (Swagger) · Lombok · MapStruct 1.6 · Maven (wrapper incluido)
 
 ## Requisitos previos
 
@@ -83,7 +83,7 @@ Pulsar **Authorize** y pegar el `accessToken` que devuelve `/api/auth/login`.
 
 ## Pruebas con Postman
 
-Importar `postman/Biblioteca-API.postman_collection.json` y ejecutarla con **Collection Runner** en orden (carpetas 1 a 6, 40 peticiones). Cada corrida crea su propio usuario y su propio libro, así que se puede repetir sobre la misma base. Los tokens y los ids se guardan solos en variables de la colección, y cada petición trae una respuesta de ejemplo.
+Importar `postman/Biblioteca-API.postman_collection.json` y ejecutarla con **Collection Runner** en orden (carpetas 1 a 6, 46 peticiones). Cada corrida crea su propio usuario y su propio libro, así que se puede repetir sobre la misma base. Los tokens y los ids se guardan solos en variables de la colección, y cada petición trae una respuesta de ejemplo.
 
 ## Autenticación
 
@@ -91,7 +91,7 @@ Importar `postman/Biblioteca-API.postman_collection.json` y ejecutarla con **Col
 2. Cada petición protegida lleva `Authorization: Bearer <accessToken>`.
 3. Cuando el accessToken vence, `POST /api/auth/refresh` con el refreshToken entrega tokens nuevos sin volver a escribir la contraseña.
 
-El filtro `JwtAuthenticationFilter` solo acepta accessToken: un refreshToken usado como Bearer responde 401. Un usuario desactivado pierde el acceso aunque su token siga vigente.
+El filtro `JwtAuthenticationFilter` solo acepta accessToken: un refreshToken usado como Bearer responde 401. Un usuario desactivado pierde el acceso aunque su token siga vigente. Si el ADMIN le cambia el correo, sus tokens dejan de valer y debe iniciar sesión otra vez.
 
 **Login – entrada:**
 
@@ -132,12 +132,14 @@ El filtro `JwtAuthenticationFilter` solo acepta accessToken: un refreshToken usa
 | GET | `/api/prestamos/usuario/{usuarioId}` | | | ✔ |
 | GET | `/api/prestamos/mis-prestamos` | | ✔ (solo los suyos) | ✔ |
 | GET | `/api/usuarios/me` | | ✔ | ✔ |
-| GET | `/api/usuarios`, `/api/usuarios/{id}` | | | ✔ |
+| GET | `/api/usuarios`, `/api/usuarios?nombre=` (búsqueda por nombre), `/api/usuarios/{id}` | | | ✔ |
 | POST | `/api/usuarios` (con roles) | | | ✔ |
+| PUT | `/api/usuarios/{id}` (editar; la contraseña es opcional) | | | ✔ |
 | PATCH | `/api/usuarios/{id}/estado?activo=` | | | ✔ |
+| DELETE | `/api/usuarios/{id}` (solo si no tiene préstamos; `@Secured`) | | | ✔ |
 | GET | `/api/tipo-cambio` | | ✔ | ✔ |
 
-Sin token, toda ruta protegida responde **401**; con un rol que no alcanza, **403**. Las reglas están en `SecurityConfig` (por URL) y se repiten con `@PreAuthorize` en cada controlador.
+Sin token, toda ruta protegida responde **401**; con un rol que no alcanza, **403**. Las reglas están en `SecurityConfig` (por URL) y se repiten con `@PreAuthorize` en cada controlador. Eliminar usuario usa `@Secured("ROLE_ADMIN")`: hace lo mismo, pero solo acepta nombres de rol, mientras que `@PreAuthorize` acepta expresiones (`hasAnyRole`, condiciones).
 
 ### Ejemplos de entrada y salida
 
@@ -261,7 +263,7 @@ erDiagram
 | 403 | El rol no tiene permiso |
 | 404 | Recurso o ruta inexistente |
 | 405 | Método HTTP no permitido en la ruta |
-| 409 | ISBN o correo repetido, sin ejemplares, préstamo o devolución repetidos, libro con historial |
+| 409 | ISBN o correo repetido, sin ejemplares, préstamo o devolución repetidos, libro o usuario con historial, el ADMIN intenta eliminar su propia cuenta |
 | 415 | El cuerpo no se envió como JSON |
 | 503 | La API de tipo de cambio no respondió |
 | 500 | Error inesperado (queda registrado en el log) |
@@ -276,6 +278,7 @@ src/main/java/com/universidad/biblioteca/
 ├── dto/          Datos de entrada y salida, con validaciones
 ├── entity/       Entidades JPA
 ├── exception/    Excepciones propias y manejo centralizado de errores
+├── mapper/       MapStruct: de entidad a DTO (la implementación se genera al compilar)
 ├── repository/   Spring Data JPA y consultas JPQL propias
 ├── security/     JWT: servicio y filtro
 └── service/      Lógica de negocio
