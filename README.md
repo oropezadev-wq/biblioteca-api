@@ -45,9 +45,9 @@ Al arrancar, Hibernate crea las tablas solo (`spring.jpa.hibernate.ddl-auto=upda
 |---|---|---|
 | `01_crear_base_de_datos.sql` | Crea `biblioteca_db` | `psql -U postgres -f 01_crear_base_de_datos.sql` |
 | `02_tablas.sql` | Crea las 5 tablas con sus claves y relaciones | `psql -U postgres -d biblioteca_db -f 02_tablas.sql` |
-| `03_datos_iniciales.sql` | Roles, 2 usuarios de prueba y 4 libros | `psql -U postgres -d biblioteca_db -f 03_datos_iniciales.sql` |
+| `03_datos_iniciales.sql` | Roles, 5 usuarios de prueba, 8 libros y 3 préstamos (activo, vencido y devuelto) | `psql -U postgres -d biblioteca_db -f 03_datos_iniciales.sql` |
 
-Usuarios de prueba del script 03: `admin@biblioteca.edu` / `Admin123*` (ADMIN) y `lector@biblioteca.edu` / `Lector123*` (USUARIO).
+Usuarios de prueba del script 03: `admin@biblioteca.edu` / `Admin123*` (ADMIN); `lector@biblioteca.edu`, `maria.torres@biblioteca.edu` y `carlos.ramos@biblioteca.edu` / `Lector123*` (USUARIO); `lucia.vargas@biblioteca.edu` está inactiva (su login da 401). El lector tiene un préstamo activo y uno devuelto, y María uno vencido (aparece en `/api/prestamos/vencidos`).
 
 ### 3. Configuración
 
