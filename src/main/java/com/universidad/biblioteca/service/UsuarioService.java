@@ -7,6 +7,7 @@ import com.universidad.biblioteca.entity.Usuario;
 import com.universidad.biblioteca.exception.BadRequestException;
 import com.universidad.biblioteca.exception.ConflictException;
 import com.universidad.biblioteca.exception.ResourceNotFoundException;
+import com.universidad.biblioteca.repository.PrestamoRepository;
 import com.universidad.biblioteca.repository.RolRepository;
 import com.universidad.biblioteca.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
@@ -19,13 +20,14 @@ import java.util.List;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-/** Creación y consulta de usuarios; convierte la entidad en UsuarioResponse para no exponer la contraseña. */
+/** Creación, consulta, edición y eliminación de usuarios; convierte la entidad en UsuarioResponse para no exponer la contraseña. */
 @Service
 @RequiredArgsConstructor
 public class UsuarioService {
 
     private final UsuarioRepository usuarioRepository;
     private final RolRepository rolRepository;
+    private final PrestamoRepository prestamoRepository;
     private final PasswordEncoder passwordEncoder;
 
     public static UsuarioResponse toResponse(Usuario u) {
@@ -40,33 +42,58 @@ public class UsuarioService {
         if (usuarioRepository.existsByEmail(correo)) {
             throw new ConflictException("Ya existe un usuario con el email " + correo);
         }
-        Set<Rol> entidades = new HashSet<>();
-        for (RolNombre n : roles) {
-            entidades.add(rolRepository.findByNombre(n)
-                    .orElseThrow(() -> new ResourceNotFoundException("Rol no encontrado: " + n)));
-        }
         return usuarioRepository.save(Usuario.builder()
                 .nombre(nombre).email(correo)
                 .password(passwordEncoder.encode(password))
-                .roles(entidades).build());
+                .roles(buscarRoles(roles)).build());
     }
 
     @Transactional
     public UsuarioResponse crearComoAdmin(CrearUsuarioRequest req) {
-        Set<RolNombre> roles = new HashSet<>();
-        for (String r : req.roles()) {
-            try {
-                roles.add(RolNombre.valueOf(r.toUpperCase()));
-            } catch (IllegalArgumentException e) {
-                throw new BadRequestException("Rol inválido: " + r + ". Use ROLE_ADMIN o ROLE_USUARIO");
-            }
-        }
-        return toResponse(crear(req.nombre(), req.email(), req.password(), roles));
+        return toResponse(crear(req.nombre(), req.email(), req.password(), convertirRoles(req.roles())));
     }
 
+    /** Lista todos los usuarios o, si llega un nombre, solo los que lo contienen. */
     @Transactional(readOnly = true)
-    public List<UsuarioResponse> listar() {
-        return usuarioRepository.findAll().stream().map(UsuarioService::toResponse).toList();
+    public List<UsuarioResponse> listar(String nombre) {
+        List<Usuario> usuarios = (nombre == null || nombre.isBlank())
+                ? usuarioRepository.findAll()
+                : usuarioRepository.findByNombreContainingIgnoreCaseOrderByNombre(nombre.trim());
+        return usuarios.stream().map(UsuarioService::toResponse).toList();
+    }
+
+    /** Edita nombre, correo, roles y, si se envía, la contraseña. */
+    @Transactional
+    public UsuarioResponse actualizar(Long id, ActualizarUsuarioRequest req) {
+        Usuario u = buscar(id);
+        String correo = normalizarEmail(req.email());
+        if (usuarioRepository.existsByEmailAndIdNot(correo, id)) {
+            throw new ConflictException("Ya existe otro usuario con el email " + correo);
+        }
+        u.setNombre(req.nombre().trim());
+        u.setEmail(correo);
+        u.setRoles(buscarRoles(convertirRoles(req.roles())));
+        if (req.password() != null) {
+            u.setPassword(passwordEncoder.encode(req.password()));
+        }
+        return toResponse(usuarioRepository.save(u));
+    }
+
+    /**
+     * Borra un usuario sin préstamos. Si tiene historial se conserva (se puede desactivar)
+     * y el ADMIN no puede borrar su propia cuenta.
+     */
+    @Transactional
+    public void eliminar(Long id, Long idActual) {
+        Usuario u = buscar(id);
+        if (u.getId().equals(idActual)) {
+            throw new ConflictException("No puede eliminar su propia cuenta");
+        }
+        if (prestamoRepository.existsByUsuarioId(id)) {
+            throw new ConflictException("No se puede eliminar: el usuario tiene préstamos en el historial. Desactívelo");
+        }
+        usuarioRepository.delete(u);
+        usuarioRepository.flush();
     }
 
     @Transactional(readOnly = true)
@@ -84,6 +111,28 @@ public class UsuarioService {
     /** "Ana@Uni.edu " y "ana@uni.edu" son el mismo correo. */
     public static String normalizarEmail(String email) {
         return email.trim().toLowerCase();
+    }
+
+    /** Convierte "ROLE_ADMIN" o "role_usuario" en el enum; otro texto responde 400. */
+    private Set<RolNombre> convertirRoles(Set<String> textos) {
+        Set<RolNombre> roles = new HashSet<>();
+        for (String r : textos) {
+            try {
+                roles.add(RolNombre.valueOf(r.trim().toUpperCase()));
+            } catch (IllegalArgumentException e) {
+                throw new BadRequestException("Rol inválido: " + r + ". Use ROLE_ADMIN o ROLE_USUARIO");
+            }
+        }
+        return roles;
+    }
+
+    private Set<Rol> buscarRoles(Set<RolNombre> roles) {
+        Set<Rol> entidades = new HashSet<>();
+        for (RolNombre n : roles) {
+            entidades.add(rolRepository.findByNombre(n)
+                    .orElseThrow(() -> new ResourceNotFoundException("Rol no encontrado: " + n)));
+        }
+        return entidades;
     }
 
     public Usuario buscar(Long id) {

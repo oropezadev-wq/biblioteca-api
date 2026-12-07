@@ -20,6 +20,7 @@ public interface PrestamoRepository extends JpaRepository<Prestamo, Long> {
 
     boolean existsByLibroIdAndUsuarioIdAndEstado(Long libroId, Long usuarioId, EstadoPrestamo estado);
     boolean existsByLibroId(Long libroId);
+    boolean existsByUsuarioId(Long usuarioId);
 
     @Query("select p from Prestamo p join fetch p.libro join fetch p.usuario order by p.fechaPrestamo desc, p.id desc")
     List<Prestamo> listarConDetalle();
