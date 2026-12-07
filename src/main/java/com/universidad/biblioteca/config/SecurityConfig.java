@@ -45,6 +45,8 @@ public class SecurityConfig {
                 // Públicas. OPTIONS es el preflight que el navegador envía antes de llamar desde otro origen
                 .requestMatchers(HttpMethod.OPTIONS, "/**").permitAll()
                 .requestMatchers("/api/auth/**").permitAll()
+                // "/" solo redirige a Swagger
+                .requestMatchers(HttpMethod.GET, "/").permitAll()
                 .requestMatchers("/swagger-ui.html", "/swagger-ui/**", "/v3/api-docs/**").permitAll()
                 // /error es la ruta interna donde Spring arma la respuesta de un error; sin esto se vería un 401
                 .requestMatchers("/error").permitAll()
