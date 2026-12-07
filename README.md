@@ -227,6 +227,8 @@ erDiagram
 - `usuarios` ⟷ `roles`: **muchos a muchos** con la tabla intermedia `usuario_roles` (`@ManyToMany` + `@JoinTable`).
 - `usuarios` → `prestamos` y `libros` → `prestamos`: **uno a muchos** (`@OneToMany` / `@ManyToOne`). Un préstamo une a un usuario con un libro y además guarda fechas y estado; por eso es una entidad propia y no una tabla intermedia simple.
 
+**Consulta SQL nativa** (`UsuarioRepository.buscarPorNombre`, `@Query(nativeQuery = true)`): la búsqueda de usuarios por nombre, escrita en SQL de PostgreSQL.
+
 **Consultas propias** (`PrestamoRepository`, JPQL con `@Query`): listados con `join fetch` (préstamo, libro y usuario en un solo SELECT) y préstamos vencidos. `LibroRepository.buscarParaActualizar` bloquea la fila del libro (`SELECT ... FOR UPDATE`) para que dos préstamos simultáneos del último ejemplar no lo presten dos veces.
 
 ## Reglas de negocio y validaciones
@@ -263,7 +265,7 @@ erDiagram
 | 403 | El rol no tiene permiso |
 | 404 | Recurso o ruta inexistente |
 | 405 | Método HTTP no permitido en la ruta |
-| 409 | ISBN o correo repetido, sin ejemplares, préstamo o devolución repetidos, libro o usuario con historial, el ADMIN intenta eliminar su propia cuenta |
+| 409 | ISBN o correo repetido, sin ejemplares, préstamo o devolución repetidos, libro o usuario con historial, el ADMIN intenta eliminar, desactivar o quitarse el rol ADMIN en su propia cuenta |
 | 415 | El cuerpo no se envió como JSON |
 | 503 | La API de tipo de cambio no respondió |
 | 500 | Error inesperado (queda registrado en el log) |

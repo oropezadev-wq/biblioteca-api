@@ -12,6 +12,7 @@ import com.universidad.biblioteca.repository.PrestamoRepository;
 import com.universidad.biblioteca.repository.RolRepository;
 import com.universidad.biblioteca.repository.UsuarioRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.domain.Sort;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -54,22 +55,32 @@ public class UsuarioService {
     @Transactional(readOnly = true)
     public List<UsuarioResponse> listar(String nombre) {
         List<Usuario> usuarios = (nombre == null || nombre.isBlank())
-                ? usuarioRepository.findAll()
-                : usuarioRepository.findByNombreContainingIgnoreCaseOrderByNombre(nombre.trim());
+                ? usuarioRepository.findAll(Sort.by("nombre"))
+                : usuarioRepository.buscarPorNombre(nombre.trim());
         return usuarioMapper.toResponseList(usuarios);
+    }
+
+    /** Perfil del usuario que inició sesión (GET /api/usuarios/me). */
+    public UsuarioResponse perfil(Usuario actual) {
+        return usuarioMapper.toResponse(actual);
     }
 
     /** Edita nombre, correo, roles y, si se envía, la contraseña. */
     @Transactional
-    public UsuarioResponse actualizar(Long id, ActualizarUsuarioRequest req) {
+    public UsuarioResponse actualizar(Long id, ActualizarUsuarioRequest req, Long idActual) {
         Usuario u = buscar(id);
+        Set<RolNombre> roles = convertirRoles(req.roles());
+        // Si el ADMIN se quitara su propio rol, la API podría quedarse sin administrador
+        if (id.equals(idActual) && !roles.contains(RolNombre.ROLE_ADMIN)) {
+            throw new ConflictException("No puede quitarse su propio rol ADMIN");
+        }
         String correo = normalizarEmail(req.email());
         if (usuarioRepository.existsByEmailAndIdNot(correo, id)) {
             throw new ConflictException("Ya existe otro usuario con el email " + correo);
         }
         u.setNombre(req.nombre().trim());
         u.setEmail(correo);
-        u.setRoles(buscarRoles(convertirRoles(req.roles())));
+        u.setRoles(buscarRoles(roles));
         if (req.password() != null) {
             u.setPassword(passwordEncoder.encode(req.password()));
         }
@@ -99,8 +110,11 @@ public class UsuarioService {
     }
 
     @Transactional
-    public UsuarioResponse cambiarEstado(Long id, boolean activo) {
+    public UsuarioResponse cambiarEstado(Long id, boolean activo, Long idActual) {
         Usuario u = buscar(id);
+        if (!activo && id.equals(idActual)) {
+            throw new ConflictException("No puede desactivar su propia cuenta");
+        }
         u.setActivo(activo);
         return usuarioMapper.toResponse(usuarioRepository.save(u));
     }

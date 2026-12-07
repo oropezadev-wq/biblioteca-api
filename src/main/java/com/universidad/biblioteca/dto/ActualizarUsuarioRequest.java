@@ -8,5 +8,7 @@ import java.util.Set;
 public record ActualizarUsuarioRequest(
         @NotBlank @Size(max = 100) String nombre,
         @NotBlank @Email @Size(max = 120) String email,
-        @Size(min = 8, message = "La contraseña debe tener al menos 8 caracteres") String password,
-        @NotEmpty(message = "Debe indicar al menos un rol (ROLE_ADMIN o ROLE_USUARIO)") Set<String> roles) {}
+        @Size(min = 8, max = 72, message = "La contraseña debe tener entre 8 y 72 caracteres")
+        @Pattern(regexp = ".*\\S.*", message = "La contraseña no puede ser solo espacios") String password,
+        @NotEmpty(message = "Debe indicar al menos un rol (ROLE_ADMIN o ROLE_USUARIO)")
+        Set<@NotBlank(message = "El rol no puede estar vacío") String> roles) {}
