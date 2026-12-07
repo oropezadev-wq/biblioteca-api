@@ -2,7 +2,6 @@ package com.universidad.biblioteca.controller;
 
 import com.universidad.biblioteca.dto.*;
 import com.universidad.biblioteca.entity.Usuario;
-import com.universidad.biblioteca.mapper.UsuarioMapper;
 import com.universidad.biblioteca.service.UsuarioService;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
@@ -25,12 +24,11 @@ import java.util.List;
 public class UsuarioController {
 
     private final UsuarioService usuarioService;
-    private final UsuarioMapper usuarioMapper;
 
     @Operation(summary = "Ver mi perfil (ADMIN y USUARIO)")
     @GetMapping("/me")
     public UsuarioResponse me(@AuthenticationPrincipal Usuario actual) {
-        return usuarioMapper.toResponse(actual);
+        return usuarioService.perfil(actual);
     }
 
     @Operation(summary = "Listar usuarios o buscarlos por nombre con ?nombre= (solo ADMIN)")
@@ -57,15 +55,17 @@ public class UsuarioController {
     @Operation(summary = "Activar o desactivar un usuario (solo ADMIN)")
     @PreAuthorize("hasRole('ADMIN')")
     @PatchMapping("/{id}/estado")
-    public UsuarioResponse cambiarEstado(@PathVariable Long id, @RequestParam boolean activo) {
-        return usuarioService.cambiarEstado(id, activo);
+    public UsuarioResponse cambiarEstado(@PathVariable Long id, @RequestParam boolean activo,
+                                         @AuthenticationPrincipal Usuario actual) {
+        return usuarioService.cambiarEstado(id, activo, actual.getId());
     }
 
     @Operation(summary = "Editar un usuario (solo ADMIN)")
     @PreAuthorize("hasRole('ADMIN')")
     @PutMapping("/{id}")
-    public UsuarioResponse actualizar(@PathVariable Long id, @Valid @RequestBody ActualizarUsuarioRequest req) {
-        return usuarioService.actualizar(id, req);
+    public UsuarioResponse actualizar(@PathVariable Long id, @Valid @RequestBody ActualizarUsuarioRequest req,
+                                      @AuthenticationPrincipal Usuario actual) {
+        return usuarioService.actualizar(id, req, actual.getId());
     }
 
     // @Secured hace lo mismo que @PreAuthorize("hasRole('ADMIN')"), pero solo acepta nombres de rol
